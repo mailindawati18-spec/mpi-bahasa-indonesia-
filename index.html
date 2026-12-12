@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Bahasa Indonesia Kelas VII | SMP Negeri 2 Kalianda</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans untuk tampilan ramah anak SMP & modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Nunito', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            pastelPurple: {
+              50: '#F8F5FF',
+              100: '#F1EAFF',
+              200: '#E2D4FF',
+              300: '#C8B0FF',
+              400: '#A784FA',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9',
+            },
+            skyPastel: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              300: '#7DD3FC',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            },
+            sunYellow: {
+              100: '#FEF9C3',
+              200: '#FEF08A',
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #F5F0FF 0%, #EBF8FF 55%, #FEFCE8 100%);
+      color: #1E293B;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Animasi mengambang ringan untuk karakter kartun 3D & ornamen */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-1.5deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(139, 92, 246, 0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 4.8s ease-in-out infinite;
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2.4s infinite;
+    }
+    .page-transition {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar untuk menu navigasi */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gaya kartu 3D lembut */
+    .card-3d {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(226, 212, 255, 0.85);
+      box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.08), 0 4px 10px -2px rgba(14, 165, 233, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -6px rgba(124, 58, 237, 0.13), 0 6px 14px -3px rgba(14, 165, 233, 0.1);
+    }
+
+    /* Gaya tombol 3D ceria */
+    .btn-3d {
+      transition: all 0.16s ease;
+      border-bottom-width: 4px;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Pengaturan Cetak PDF LKPD & Hasil Karya */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      header, nav, .no-print, #toast-container {
+        display: none !important;
+      }
+      .print-only-area {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        padding: 12px !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+      textarea, input, select {
+        border: 1px solid #94A3B8 !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pastelPurple-200 selection:text-pastelPurple-700">
+
+  <!-- Toast Notification Container (Pengganti alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- HEADER UTAMA & KONTROL MUSIK GLOBAL -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-pastelPurple-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo & Identitas Singkat -->
+      <button onclick="navigateTo('pembuka')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastelPurple-500 via-skyPastel-400 to-sunYellow-400 p-0.5 shadow-md group-hover:scale-105 transition">
+          <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-xl">
+            📚
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pastelPurple-100 text-pastelPurple-700">Kelas VII • Fase D</span>
+            <span class="hidden sm:inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-skyPastel-100 text-skyPastel-600">SMPN 2 Kalianda</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-tight">MPI Bahasa Indonesia: <span class="text-pastelPurple-600">Teks Deskripsi</span></h1>
+        </div>
+      </button>
+
+      <!-- Kontrol Audio Musik Latar & Status Bintang -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Lencana Bintang Prestasi -->
+        <button onclick="navigateTo('game')" title="Lihat Koleksi Bintang Game Edukasi" class="flex items-center gap-1.5 bg-sunYellow-100 hover:bg-sunYellow-200 border-2 border-sunYellow-400 text-amber-900 font-extrabold px-3 py-1.5 rounded-2xl text-xs sm:text-sm transition shadow-sm">
+          <span>⭐</span>
+          <span id="header-star-count">0</span>/5
+        </button>
+
+        <!-- Tombol Musik Latar -->
+        <div class="flex items-center gap-2 bg-pastelPurple-50 border-2 border-pastelPurple-200 px-2.5 py-1.5 rounded-2xl">
+          <button id="btn-bg-music" onclick="toggleBgMusic()" class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-pastelPurple-700 hover:text-pastelPurple-900 focus:outline-none">
+            <span id="music-icon" class="text-base">🔇</span>
+            <span id="music-label" class="hidden md:inline">Musik: Mati</span>
+          </button>
+          <input id="bg-music-volume" type="range" min="0" max="1" step="0.05" value="0.35" oninput="updateBgMusicVolume(this.value)" title="Volume Musik Latar" class="w-14 sm:w-20 accent-pastelPurple-600 cursor-pointer" />
+        </div>
+      </div>
+    </div>
+
+    <!-- BAR NAVIGASI 10 MENU BESAR & MUDAH DIGUNAKAN -->
+    <nav aria-label="Menu Utama MPI" class="bg-gradient-to-r from-pastelPurple-50 via-skyPastel-50 to-pastelPurple-50 border-t border-pastelPurple-100">
+      <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2 overflow-x-auto no-scrollbar">
+        <div id="nav-menu-container" class="flex items-center gap-2 min-w-max">
+          <!-- Tombol menu dirender via JS agar status aktif sinkron -->
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA APLIKASI -->
+  <main id="app-content" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+    <!-- Halaman aktif akan dimuat di sini -->
+  </main>
+
+  <!-- FOOTER RINGKAS -->
+  <footer class="max-w-7xl mx-auto px-4 py-6 mt-8 border-t border-pastelPurple-200/70 text-center text-xs sm:text-sm text-slate-600 no-print">
+    <p class="font-semibold text-slate-700">Media Pembelajaran Interaktif (MPI) Bahasa Indonesia Kelas VII Fase D • Kurikulum Merdeka</p>
+    <p class="mt-1">Dikembangkan oleh <span class="font-bold text-pastelPurple-700">Ibu Nurondiyah</span> • Guru Bahasa Indonesia <span class="font-bold text-skyPastel-600">SMP Negeri 2 Kalianda</span>, Lampung Selatan</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT UTAMA: AUDIO ENGINE, NARATOR, DATA MATERI, SIMULASI, GAME, LKPD, EVALUASI -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE GLOBAL & NAVIGASI 10 MENU
+    // =========================================================================
+    const MENU_ITEMS = [
+      { id: 'pembuka', label: '1. Beranda', icon: '🏠' },
+      { id: 'petunjuk', label: '2. Petunjuk', icon: '🧭' },
+      { id: 'tujuan', label: '3. Tujuan', icon: '🎯' },
+      { id: 'materi', label: '4. Materi', icon: '📖' },
+      { id: 'simulasi', label: '5. Simulasi', icon: '🔬' },
+      { id: 'praktik', label: '6. Praktik Mandiri', icon: '✍️' },
+      { id: 'game', label: '7. Game Edukasi', icon: '🎮' },
+      { id: 'lkpd', label: '8. LKPD Digital', icon: '📝' },
+      { id: 'evaluasi', label: '9. Evaluasi', icon: '🏆' },
+      { id: 'profil', label: '10. Profil Guru', icon: '👩‍🏫' }
+    ];
+
+    const appState = {
+      currentPage: 'pembuka',
+      // Audio & Narator
+      musicPlaying: false,
+      musicVolume: 0.35,
+      ttsVolume: 1.0,
+      ttsRate: 0.96,
+      isSpeaking: false,
+      isPaused: false,
+      activeMateriTab: 'pengertian',
+      // Simulasi Interaktif
+      simStep: 0,
+      simScore: 0,
+      simAnswered: [null, null, null, null],
+      // Praktik Mandiri
+      praktikTab: 'individu',
+      // Game Edukasi (5 Game)
+      activeGame: 'menu',
+      stars: { g1: false, g2: false, g3: false, g4: false, g5: false },
+      scores: { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0 },
+      // Evaluasi
+      evalSubmitted: false,
+      evalAnswersPG: {},
+      evalAnswersBS: {},
+      evalAnswersUraian: {}
+    };
+
+    // Toast Notifikasi Ramah Anak (Pengganti alert)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-pastelPurple-600 text-white border-pastelPurple-300',
+        success: 'bg-emerald-600 text-white border-emerald-300',
+        warning: 'bg-amber-500 text-slate-950 border-amber-200',
+        error: 'bg-rose-600 text-white border-rose-300'
+      };
+      toast.className = `${colors[type] || colors.info} border-2 px-4 py-3 rounded-2xl shadow-xl font-semibold text-sm flex items-center gap-2.5 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+      const icons = { info: '💡', success: '🎉', warning: '⚠️', error: '❌' };
+      toast.innerHTML = `<span class="text-lg">${icons[type] || '💡'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // =========================================================================
+    // 2. MESIN AUDIO CERIA (WEB AUDIO API) & NARATOR BAHASA INDONESIA (SPEECH API)
+    // =========================================================================
+    let audioCtx = null;
+    let musicInterval = null;
+    let masterGain = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = appState.musicVolume * 0.18;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Efek suara interaktif (klik, benar, salah, menang)
+    function playSfx(type) {
+      try {
+        initAudioContext();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.16, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.3);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir autoplay sebelum interaksi
+      }
+    }
+
+    // Melodi Latar Ceria Pentatonik Lembut (Web Audio API)
+    const happyMelody = [
+      523.25, 659.25, 783.99, 659.25,
+      587.33, 698.46, 880.00, 698.46,
+      523.25, 659.25, 783.99, 1046.50,
+      880.00, 783.99, 659.25, 587.33
+    ];
+    let melodyStep = 0;
+
+    function toggleBgMusic() {
+      initAudioContext();
+      appState.musicPlaying = !appState.musicPlaying;
+      updateMusicUI();
+
+      if (appState.musicPlaying) {
+        melodyStep = 0;
+        playNextMusicNote();
+        musicInterval = setInterval(playNextMusicNote, 480);
+        showToast('Musik latar ceria diaktifkan 🎵', 'info');
+      } else {
+        clearInterval(musicInterval);
+        musicInterval = null;
+        showToast('Musik latar dimatikan 🔇', 'info');
+      }
+    }
+
+    function playNextMusicNote() {
+      if (!appState.musicPlaying || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+      osc.type = 'sine';
+      const freq = happyMelody[melodyStep % happyMelody.length];
+      osc.frequency.setValueAtTime(freq, now);
+
+      noteGain.gain.setValueAtTime(0.001, now);
+      noteGain.gain.linearRampToValueAtTime(0.25, now + 0.05);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+      osc.connect(noteGain);
+      noteGain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.45);
+      melodyStep++;
+    }
+
+    function updateBgMusicVolume(val) {
+      appState.musicVolume = parseFloat(val);
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime(appState.musicVolume * 0.18, audioCtx.currentTime);
+      }
+    }
+
+    function updateMusicUI() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      const heroBtn = document.getElementById('hero-music-btn');
+      if (icon) icon.textContent = appState.musicPlaying ? '🎵' : '🔇';
+      if (label) label.textContent = appState.musicPlaying ? 'Musik: Aktif' : 'Musik: Mati';
+      if (heroBtn) {
+        heroBtn.innerHTML = appState.musicPlaying
+          ? '<span>⏸️</span> Matikan Musik Pembuka'
+          : '<span>🎵</span> Putar Musik Pembuka';
+      }
+    }
+
+    // Narator Suara Bahasa Indonesia (Web Speech API)
+    function speakIndonesian(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Peramban Anda belum mendukung fitur suara narator.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID';
+      utterance.volume = appState.ttsVolume;
+      utterance.rate = appState.ttsRate;
+      utterance.pitch = 1.05;
+
+      // Pilih suara Bahasa Indonesia jika tersedia di perangkat
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang.toLowerCase().includes('id'));
+      if (idVoice) utterance.voice = idVoice;
+
+      utterance.onstart = () => {
+        appState.isSpeaking = true;
+        appState.isPaused = false;
+        updateNaratorStatus('Sedang membacakan materi...');
+      };
+      utterance.onend = () => {
+        appState.isSpeaking = false;
+        appState.isPaused = false;
+        updateNaratorStatus('Selesai dibacakan.');
+      };
+      utterance.onerror = () => {
+        appState.isSpeaking = false;
+        appState.isPaused = false;
+        updateNaratorStatus('Siap mendengarkan.');
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function pauseOrResumeNarator() {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        appState.isPaused = true;
+        updateNaratorStatus('Audio dijeda.');
+      } else if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        appState.isPaused = false;
+        updateNaratorStatus('Melanjutkan narasi...');
+      } else {
+        playCurrentMateriAudio();
+      }
+    }
+
+    function restartNarator() {
+      window.speechSynthesis.cancel();
+      playCurrentMateriAudio();
+    }
+
+    function stopNarator() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      appState.isSpeaking = false;
+      appState.isPaused = false;
+      updateNaratorStatus('Siap mendengarkan.');
+    }
+
+    function updateNaratorStatus(msg) {
+      const el = document.getElementById('narator-status-text');
+      if (el) el.textContent = msg;
+    }
+
+    // =========================================================================
+    // 3. ILUSTRASI KARTUN 3D SVG (SISWA SMP LAKI-LAKI & PEREMPUAN + OBJEK WISATA)
+    // =========================================================================
+    function getStudents3DSVG() {
+      return `
+      <svg viewBox="0 0 540 360" class="w-full max-w-lg mx-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Gradasi 3D Latar & Karakter -->
+          <radialGradient id="bgAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.85"/>
+            <stop offset="55%" stop-color="#BAE6FD" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#E9D8FD" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="skinTone" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFE0C2"/>
+            <stop offset="65%" stop-color="#F6C39B"/>
+            <stop offset="100%" stop-color="#E2A478"/>
+          </linearGradient>
+          <linearGradient id="smpBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3B82F6"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#1E3A8A"/>
+          </linearGradient>
+          <linearGradient id="shirtWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="75%" stop-color="#F1F5F9"/>
+            <stop offset="100%" stop-color="#CBD5E1"/>
+          </linearGradient>
+          <linearGradient id="hijabPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="70%" stop-color="#F3E8FF"/>
+            <stop offset="100%" stop-color="#D8B4FE"/>
+          </linearGradient>
+          <linearGradient id="hairDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="60%" stop-color="#1E293B"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="bookYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE047"/>
+            <stop offset="100%" stop-color="#EAB308"/>
+          </linearGradient>
+          <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#4C1D95" flood-opacity="0.16"/>
+          </filter>
+        </defs>
+
+        <!-- Aura Latar -->
+        <circle cx="270" cy="185" r="165" fill="url(#bgAura)" />
+
+        <!-- Elemen Dekoratif Melayang 3D (Bintang, Awan, Pena) -->
+        <g class="animate-float">
+          <circle cx="82" cy="78" r="22" fill="#FFFFFF" opacity="0.9" filter="url(#softShadow)"/>
+          <text x="82" y="85" text-anchor="middle" font-size="22">✏️</text>
+        </g>
+        <g class="animate-float-reverse">
+          <circle cx="462" cy="74" r="24" fill="#FEF08A" opacity="0.95" filter="url(#softShadow)"/>
+          <text x="462" y="82" text-anchor="middle" font-size="22">⭐</text>
+        </g>
+        <g class="animate-float">
+          <rect x="225" y="24" width="90" height="32" rx="16" fill="#8B5CF6" filter="url(#softShadow)"/>
+          <text x="270" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Nunito" font-weight="800" font-size="13">SMPN 2 KLD</text>
+        </g>
+
+        <!-- ================= SISWA LAKI-LAKI SMP (KIRI) ================= -->
+        <g transform="translate(85, 68)" filter="url(#softShadow)">
+          <!-- Badan & Seragam Putih SMP -->
+          <path d="M45 162 C45 140, 135 140, 135 162 L145 245 L35 245 Z" fill="url(#shirtWhite)" stroke="#CBD5E1" stroke-width="2"/>
+          <!-- Dasi Biru SMP -->
+          <polygon points="90,152 82,166 90,212 98,166" fill="url(#smpBlue)"/>
+          <polygon points="84,150 96,150 94,160 86,160" fill="#1E40AF"/>
+          <!-- Saku & Logo OSIS -->
+          <rect x="104" y="176" width="22" height="24" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="115" cy="186" r="5" fill="#2563EB"/>
+          <!-- Celana Biru Dongker SMP -->
+          <rect x="42" y="242" width="96" height="36" rx="8" fill="url(#smpBlue)"/>
+          <!-- Leher -->
+          <rect x="78" y="132" width="24" height="22" rx="10" fill="url(#skinTone)"/>
+          <!-- Kepala Bulat 3D -->
+          <ellipse cx="90" cy="96" rx="46" ry="48" fill="url(#skinTone)"/>
+          <!-- Telinga -->
+          <circle cx="43" cy="98" r="9" fill="#F6C39B"/>
+          <circle cx="137" cy="98" r="9" fill="#E2A478"/>
+          <!-- Rambut 3D Rapi -->
+          <path d="M43 92 C42 45, 138 45, 137 92 C132 68, 112 60, 90 62 C68 60, 48 68, 43 92 Z" fill="url(#hairDark)"/>
+          <path d="M52 62 Q75 40 112 52 Q95 66 72 64 Z" fill="#475569" opacity="0.5"/>
+          <!-- Mata Ceria Berbinar -->
+          <ellipse cx="73" cy="95" rx="6.5" ry="7.5" fill="#1E293B"/>
+          <circle cx="75" cy="92" r="2.3" fill="#FFFFFF"/>
+          <ellipse cx="107" cy="95" rx="6.5" ry="7.5" fill="#1E293B"/>
+          <circle cx="109" cy="92" r="2.3" fill="#FFFFFF"/>
+          <!-- Alis & Pipi Merona -->
+          <path d="M64 83 Q73 79 81 83" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M99 83 Q107 79 116 83" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="63" cy="107" rx="7" ry="4" fill="#FDA4AF" opacity="0.6"/>
+          <ellipse cx="117" cy="107" rx="7" ry="4" fill="#FDA4AF" opacity="0.6"/>
+          <!-- Senyum Lebar -->
+          <path d="M77 112 Q90 126 103 112 Z" fill="#EF4444"/>
+          <path d="M79 112 Q90 116 101 112 Z" fill="#FFFFFF"/>
+          <!-- Tangan Kanan Melambai -->
+          <path d="M42 166 Q14 148 22 122" stroke="url(#shirtWhite)" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <circle cx="22" cy="118" r="10" fill="url(#skinTone)"/>
+          <!-- Buku Kuning di Tangan Kiri -->
+          <rect x="115" y="196" width="48" height="36" rx="6" transform="rotate(-10 115 196)" fill="url(#bookYellow)" stroke="#CA8A04" stroke-width="2"/>
+          <line x1="122" y1="205" x2="152" y2="200" stroke="#854D0E" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="124" y1="214" x2="148" y2="210" stroke="#854D0E" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- ================= SISWI PEREMPUAN SMP (KANAN) ================= -->
+        <g transform="translate(275, 68)" filter="url(#softShadow)">
+          <!-- Rok Panjang Biru SMP -->
+          <path d="M44 236 L136 236 L144 278 L36 278 Z" fill="url(#smpBlue)"/>
+          <!-- Badan Seragam Putih -->
+          <path d="M46 162 C46 140, 134 140, 134 162 L140 240 L40 240 Z" fill="url(#shirtWhite)" stroke="#CBD5E1" stroke-width="2"/>
+          <!-- Kerudung Putih SMP 3D Berlapis -->
+          <path d="M38 102 C36 42, 144 42, 142 102 C146 145, 134 192, 90 198 C46 192, 34 145, 38 102 Z" fill="url(#hijabPurple)" stroke="#CBD5E1" stroke-width="2"/>
+          <!-- Wajah Bulat 3D -->
+          <ellipse cx="90" cy="100" rx="40" ry="43" fill="url(#skinTone)"/>
+          <!-- Mata Ceria Berbinar -->
+          <ellipse cx="75" cy="98" rx="6.2" ry="7.2" fill="#1E293B"/>
+          <circle cx="77" cy="95" r="2.2" fill="#FFFFFF"/>
+          <ellipse cx="105" cy="98" rx="6.2" ry="7.2" fill="#1E293B"/>
+          <circle cx="107" cy="95" r="2.2" fill="#FFFFFF"/>
+          <!-- Alis & Pipi Merona -->
+          <path d="M67 86 Q75 82 82 86" stroke="#1E293B" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M98 86 Q105 82 113 86" stroke="#1E293B" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="66" cy="109" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.65"/>
+          <ellipse cx="114" cy="109" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.65"/>
+          <!-- Senyum Manis -->
+          <path d="M79 114 Q90 125 101 114" stroke="#E11D48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- Pin Bintang Ungu di Kerudung -->
+          <circle cx="122" cy="82" r="7" fill="#A855F7"/>
+          <text x="122" y="85" text-anchor="middle" font-size="9" fill="#FFFFFF">★</text>
+          <!-- Tangan Kiri Mengacungkan Jempol / Semangat -->
+          <path d="M136 168 Q164 150 156 124" stroke="url(#shirtWhite)" stroke-width="17" stroke-linecap="round" fill="none"/>
+          <circle cx="156" cy="120" r="9.5" fill="url(#skinTone)"/>
+          <!-- Tablet Belajar Ungu Pastel di Depan -->
+          <rect x="56" y="198" width="68" height="44" rx="8" fill="#8B5CF6" stroke="#6D28D9" stroke-width="2"/>
+          <rect x="62" y="203" width="56" height="34" rx="4" fill="#F0F9FF"/>
+          <text x="90" y="224" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#6D28D9">DESKRIPSI</text>
+        </g>
+
+        <!-- Pijakan Bayangan Bawah -->
+        <ellipse cx="270" cy="348" rx="195" ry="10" fill="#7C3AED" opacity="0.16"/>
+      </svg>`;
+    }
+
+    // Ilustrasi 3D Pemandangan Pantai Minangrua Kalianda & Menara Siger untuk Materi & LKPD
+    function getKaliandaSceneSVG() {
+      return `
+      <svg viewBox="0 0 640 260" class="w-full rounded-2xl shadow-md border-2 border-skyPastel-200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8"/>
+            <stop offset="65%" stop-color="#BAE6FD"/>
+            <stop offset="100%" stop-color="#FEF9C3"/>
+          </linearGradient>
+          <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0284C7"/>
+            <stop offset="50%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#2DD4BF"/>
+          </linearGradient>
+          <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="100%" stop-color="#FDE047"/>
+          </linearGradient>
+          <linearGradient id="sigerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FACC15"/>
+            <stop offset="50%" stop-color="#EAB308"/>
+            <stop offset="100%" stop-color="#CA8A04"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Langit Cerah -->
+        <rect width="640" height="165" fill="url(#skyGrad)"/>
+        <!-- Matahari Hangat -->
+        <circle cx="545" cy="52" r="28" fill="#FDE047" opacity="0.95"/>
+        <circle cx="545" cy="52" r="38" fill="#FEF08A" opacity="0.4"/>
+
+        <!-- Awan Kartun 3D -->
+        <g fill="#FFFFFF" opacity="0.92">
+          <circle cx="110" cy="48" r="18"/><circle cx="132" cy="44" r="22"/><circle cx="154" cy="50" r="16"/>
+          <circle cx="340" cy="38" r="15"/><circle cx="358" cy="35" r="19"/><circle cx="376" cy="40" r="14"/>
+        </g>
+
+        <!-- Gunung Rajabasa / Bukit Hijau Kalianda -->
+        <path d="M-20 165 L120 68 L265 165 Z" fill="#34D399"/>
+        <path d="M120 68 L265 165 L165 165 Z" fill="#10B981"/>
+        <path d="M190 165 L340 82 L495 165 Z" fill="#6EE7B7"/>
+
+        <!-- Ikon Menara Siger Emas di Bukit Kanan -->
+        <g transform="translate(455, 66)">
+          <rect x="18" y="54" width="64" height="22" rx="3" fill="#DC2626"/>
+          <!-- Mahkota Siger 9 Lekuk -->
+          <path d="M8 54 L14 26 L26 42 L36 18 L50 38 L64 18 L74 42 L86 26 L92 54 Z" fill="url(#sigerGold)" stroke="#92400E" stroke-width="1.5"/>
+          <circle cx="50" cy="14" r="4" fill="#FACC15"/>
+        </g>
+
+        <!-- Laut Biru Toska Minangrua -->
+        <rect y="155" width="640" height="58" fill="url(#seaGrad)"/>
+        <!-- Ombak Putih Berbusa -->
+        <path d="M0 185 Q80 175 160 185 T320 185 T480 185 T640 185" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.8"/>
+        <path d="M20 202 Q100 194 180 202 T340 202 T500 202 T640 202" stroke="#E0F2FE" stroke-width="3" fill="none" opacity="0.85"/>
+
+        <!-- Pasir Pantai Kuning Lembut -->
+        <path d="M0 208 Q320 196 640 212 L640 260 L0 260 Z" fill="url(#sandGrad)"/>
+
+        <!-- Pohon Kelapa di Kiri -->
+        <path d="M46 235 Q56 165 40 112" stroke="#92400E" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <g fill="#059669">
+          <path d="M40 112 Q10 102 4 124 Q24 118 40 112 Z"/>
+          <path d="M40 112 Q24 84 48 76 Q46 96 40 112 Z"/>
+          <path d="M40 112 Q68 88 84 106 Q62 108 40 112 Z"/>
+          <path d="M40 112 Q68 114 74 134 Q54 122 40 112 Z"/>
+        </g>
+
+        <!-- Label Lokasi -->
+        <rect x="16" y="16" width="235" height="30" rx="15" fill="#FFFFFF" opacity="0.92"/>
+        <text x="133" y="35" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#0369A1">📍 Pesona Kalianda & Menara Siger</text>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 4. DATA LENGKAP MATERI, SIMULASI, GAME, LKPD, & EVALUASI
+    // =========================================================================
+    const MATERI_DATA = {
+      pengertian: {
+        title: '1. Pengertian & Tujuan Teks Deskripsi',
+        badge: 'Konsep Dasar',
+        audioText: 'Bagian satu: Pengertian dan Tujuan Teks Deskripsi. Teks deskripsi adalah teks yang melukiskan atau menggambarkan suatu objek, tempat, atau peristiwa tertentu secara sangat terperinci dan jelas. Tujuan teks deskripsi adalah agar pembaca atau pendengar seolah-olah dapat melihat, mendengar, dan merasakan sendiri objek yang sedang digambarkan oleh penulis.',
+        html: `
+          <div class="space-y-4">
+            <div class="p-5 rounded-2xl bg-pastelPurple-50 border-2 border-pastelPurple-200">
+              <h4 class="text-lg font-extrabold text-pastelPurple-700 mb-2">📌 Apa itu Teks Deskripsi?</h4>
+              <p class="text-slate-700 leading-relaxed">
+                <strong>Teks deskripsi</strong> adalah teks yang melukiskan atau menggambarkan suatu objek, tempat, suasana, atau peristiwa tertentu secara sangat terperinci dan hidup. Kata <em>deskripsi</em> berasal dari bahasa Latin <em>describere</em> yang berarti <strong>menggambarkan atau memerinci suatu hal</strong>.
+              </p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-skyPastel-50 border-2 border-skyPastel-200">
+                <h5 class="font-extrabold text-skyPastel-700 mb-1.5">🎯 Tujuan Teks Deskripsi</h5>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Menggambarkan objek dengan memerinci secara subjektif dari sudut pandang penulis sehingga pembaca <strong>seolah-olah melihat, mendengar, dan merasakan sendiri</strong> objek tersebut.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sunYellow-100 border-2 border-sunYellow-300">
+                <h5 class="font-extrabold text-amber-800 mb-1.5">🌍 Contoh Objek Deskripsi</h5>
+                <ul class="text-sm text-slate-800 space-y-1 list-disc list-inside">
+                  <li>Tempat wisata (Pantai Minangrua Kalianda, Menara Siger)</li>
+                  <li>Benda bersejarah atau kuliner khas (Seruit Lampung)</li>
+                  <li>Hewan peliharaan atau tokoh idola</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      ciri: {
+        title: '2. Ciri-Ciri Teks Deskripsi',
+        badge: 'Karakteristik Utama',
+        audioText: 'Bagian dua: Ciri-ciri Teks Deskripsi. Pertama, menggambarkan objek yang bersifat khusus atau spesifik. Kedua, melibatkan kesan pancaindra seperti penglihatan, pendengaran, penciuman, pengecapan, dan perabaan. Ketiga, menggunakan kata-kata konkret dan kalimat perincian. Keempat, banyak menggunakan majas untuk melukiskan keindahan objek.',
+        html: `
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-white border-2 border-pastelPurple-200 shadow-sm">
+              <div class="text-2xl mb-1">🎯</div>
+              <h5 class="font-extrabold text-pastelPurple-700">1. Objek Bersifat Khusus</h5>
+              <p class="text-sm text-slate-600 mt-1">Objek yang dibicarakan bersifat spesifik dan personal, misalnya <em>"Pantai Minangrua di Kalianda"</em>, bukan pantai secara umum.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border-2 border-skyPastel-200 shadow-sm">
+              <div class="text-2xl mb-1">👀👂👃</div>
+              <h5 class="font-extrabold text-skyPastel-700">2. Melibatkan Pancaindra</h5>
+              <p class="text-sm text-slate-600 mt-1">Menggunakan citraan penglihatan (warna air laut biru toska), pendengaran (debur ombak), penciuman (aroma angin laut), dan perasaan (sejuknya angin).</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border-2 border-sunYellow-300 shadow-sm">
+              <div class="text-2xl mb-1">🔍</div>
+              <h5 class="font-extrabold text-amber-700">3. Kata Konkret & Perincian</h5>
+              <p class="text-sm text-slate-600 mt-1">Tidak cukup menulis <em>"Pemandangannya indah"</em>, tetapi diperinci menjadi <em>"Air lautnya jernih berkilau diterpa sinar matahari pagi"</em>.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm">
+              <div class="text-2xl mb-1">✨</div>
+              <h5 class="font-extrabold text-emerald-700">4. Menggunakan Majas</h5>
+              <p class="text-sm text-slate-600 mt-1">Sering memakai majas personifikasi atau perumpamaan, contoh: <em>"Nyiur kelapa melambai-lambai menyapa wisatawan"</em>.</p>
+            </div>
+          </div>
+        `
+      },
+      struktur: {
+        title: '3. Struktur Teks Deskripsi',
+        badge: 'Susunan Teks',
+        audioText: 'Bagian tiga: Struktur Teks Deskripsi terdiri atas tiga bagian utama. Pertama, Identifikasi atau gambaran umum yang berisi nama objek, lokasi, dan gambaran awal. Kedua, Deskripsi Bagian yang berisi perincian bagian-bagian objek berdasarkan tanggapan pancaindra. Ketiga, Simpulan atau Kesan yang berisi kesan umum atau kekaguman penulis terhadap objek.',
+        html: `
+          <div class="space-y-4">
+            <div class="flex flex-col md:flex-row gap-3 items-stretch">
+              <div class="flex-1 p-4 rounded-2xl bg-pastelPurple-100 border-2 border-pastelPurple-300">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-pastelPurple-600 text-white text-xs font-extrabold mb-2">Bagian 1</span>
+                <h5 class="font-extrabold text-pastelPurple-800 text-base">Identifikasi (Gambaran Umum)</h5>
+                <p class="text-sm text-slate-700 mt-1.5">Berisi nama objek yang dideskripsikan, lokasi geografis, sejarah singkat, atau pernyataan umum mengenai objek tersebut.</p>
+              </div>
+              <div class="flex-1 p-4 rounded-2xl bg-skyPastel-100 border-2 border-skyPastel-300">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-skyPastel-600 text-white text-xs font-extrabold mb-2">Bagian 2</span>
+                <h5 class="font-extrabold text-skyPastel-800 text-base">Deskripsi Bagian</h5>
+                <p class="text-sm text-slate-700 mt-1.5">Berisi perincian bagian-bagian objek secara mendalam berdasarkan apa yang dilihat, didengar, dan dirasakan penulis.</p>
+              </div>
+              <div class="flex-1 p-4 rounded-2xl bg-sunYellow-100 border-2 border-sunYellow-400">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-xs font-extrabold mb-2">Bagian 3</span>
+                <h5 class="font-extrabold text-amber-900 text-base">Simpulan / Kesan</h5>
+                <p class="text-sm text-slate-700 mt-1.5">Berisi kesan umum, rasa bangga, atau ajakan penulis setelah mengamati keindahan objek tersebut.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      kebahasaan: {
+        title: '4. Kaidah Kebahasaan Teks Deskripsi',
+        badge: 'Tata Bahasa & EYD V',
+        audioText: 'Bagian empat: Kaidah Kebahasaan Teks Deskripsi. Meliputi penggunaan kalimat perincian untuk mengonkretkan, majas personifikasi yang mengumpamakan benda mati seolah hidup, penulisan kata depan di, ke, dan dari yang ditulis terpisah dari kata tempat di belakangnya, serta penggunaan huruf kapital untuk nama diri dan nama geografis.',
+        html: `
+          <div class="space-y-3 text-sm">
+            <div class="p-4 rounded-2xl bg-white border-2 border-pastelPurple-200">
+              <h5 class="font-extrabold text-pastelPurple-700 text-base">1. Kalimat Perincian untuk Mengonkretkan</h5>
+              <p class="text-slate-600 mt-1">Kata umum <strong>"ramah"</strong> diperinci menjadi: <em>"Warga Kalianda selalu tersenyum hangat dan menyapa setiap pengunjung yang datang."</em></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border-2 border-skyPastel-200">
+              <h5 class="font-extrabold text-skyPastel-700 text-base">2. Majas Personifikasi</h5>
+              <p class="text-slate-600 mt-1">Gaya bahasa yang membandingkan benda mati seolah-olah memiliki sifat seperti manusia. Contoh: <em>"Ombak Pantai Minangrua berkejar-kejaran mencium bibir pantai."</em></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border-2 border-amber-200">
+              <h5 class="font-extrabold text-amber-700 text-base">3. Penulisan Kata Depan (di, ke, dari)</h5>
+              <p class="text-slate-600 mt-1">Kata depan <strong>di, ke, dari</strong> yang menunjukkan tempat/arah <strong>ditulis terpisah</strong> dari kata yang mengikutinya.</p>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold">✅ Benar: di Kalianda, ke pantai, dari Lampung</span>
+                <span class="px-3 py-1 rounded-xl bg-rose-100 text-rose-800 font-bold">❌ Salah: dikalianda, kepantai, darilampung</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200">
+              <h5 class="font-extrabold text-emerald-700 text-base">4. Penggunaan Huruf Kapital (EYD V)</h5>
+              <p class="text-slate-600 mt-1">Digunakan pada awal kalimat dan nama geografis beserta jenisnya: <em>Gunung Rajabasa, Selat Sunda, Pantai Minangrua, Kabupaten Lampung Selatan</em>.</p>
+            </div>
+          </div>
+        `
+      },
+      contoh: {
+        title: '5. Contoh Teks & Analisis Lengkap',
+        badge: 'Studi Teks Kalianda',
+        audioText: 'Bagian lima: Contoh Teks dan Analisis. Judul: Pesona Pantai Minangrua Kalianda. Paragraf pertama adalah Identifikasi: Pantai Minangrua terletak di Desa Kelawi, Kecamatan Bakauheni, tidak jauh dari pusat Kota Kalianda, Lampung Selatan. Paragraf kedua adalah Deskripsi Bagian: Memasuki kawasan pantai, mata kita langsung dimanjakan oleh hamparan air laut berwarna biru toska yang jernih. Tebing batu vulkanik yang menjulang gagah di sisi pantai seolah menjaga ketenangan teluk kecil ini. Debur ombak yang berkejar-kejaran terdengar merdu berpadu dengan angin laut yang sejuk menyentuh kulit. Paragraf ketiga adalah Simpulan atau Kesan: Keindahan Pantai Minangrua sungguh memukau dan membuat siapa pun betah berlama-lama menikmati pesona alam Lampung Selatan.',
+        html: `
+          <div class="space-y-4">
+            ${getKaliandaSceneSVG()}
+            <div class="p-5 rounded-2xl bg-white border-2 border-pastelPurple-200 space-y-3">
+              <h4 class="text-lg font-extrabold text-center text-pastelPurple-800">Pesona Pantai Minangrua Kalianda</h4>
+
+              <div class="p-3.5 rounded-xl bg-pastelPurple-50 border-l-4 border-pastelPurple-600">
+                <span class="text-xs font-extrabold uppercase text-pastelPurple-700">[Struktur 1: Identifikasi]</span>
+                <p class="text-sm text-slate-800 mt-1 leading-relaxed">
+                  Pantai Minangrua terletak <strong>di Desa Kelawi</strong>, Kecamatan Bakauheni, Kabupaten Lampung Selatan, yang mudah dijangkau dari Kota Kalianda. Pantai ini dikenal sebagai surga tersembunyi karena memiliki keunikan gugusan batu karang dan air terjun mini yang langsung menghadap ke lautan.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-skyPastel-50 border-l-4 border-skyPastel-500">
+                <span class="text-xs font-extrabold uppercase text-skyPastel-700">[Struktur 2: Deskripsi Bagian]</span>
+                <p class="text-sm text-slate-800 mt-1 leading-relaxed">
+                  Memasuki kawasan pantai, mata kita langsung dimanjakan oleh hamparan air laut berwarna <u>biru toska yang jernih berkilau</u> <em>(citraan penglihatan)</em>. Tebing batu vulkanik yang menjulang gagah di sisi teluk <u>seolah berdiri kokoh menjaga ketenangan pantai</u> <em>(majas personifikasi)</em>. Debur ombak yang berkejar-kejaran <u>terdengar merdu</u> <em>(citraan pendengaran)</em> berpadu dengan semilir angin laut yang <u>sejuk menyentuh kulit</u> <em>(citraan perabaan)</em>.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-sunYellow-100 border-l-4 border-amber-500">
+                <span class="text-xs font-extrabold uppercase text-amber-800">[Struktur 3: Simpulan / Kesan]</span>
+                <p class="text-sm text-slate-800 mt-1 leading-relaxed">
+                  Keindahan Pantai Minangrua sungguh memukau dan menenangkan hati. Pesona alam Lampung Selatan ini patut kita jaga kebersihannya agar tetap lestari bagi generasi mendatang.
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      rangkuman: {
+        title: '6. Rangkuman Materi',
+        badge: 'Inti Sari Pembelajaran',
+        audioText: 'Bagian enam: Rangkuman Materi Teks Deskripsi. Teks deskripsi bertujuan menggambarkan objek khusus secara rinci agar pembaca seolah merasakan langsung. Strukturnya terdiri atas Identifikasi, Deskripsi Bagian, dan Simpulan atau Kesan. Kaidah kebahasaannya meliputi kalimat perincian, citraan pancaindra, majas personifikasi, huruf kapital nama geografis, serta penulisan kata depan di, ke, dari secara terpisah.',
+        html: `
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-pastelPurple-100 via-white to-skyPastel-100 border-2 border-pastelPurple-300 space-y-3">
+            <h4 class="text-lg font-extrabold text-pastelPurple-800 flex items-center gap-2">
+              <span>📋</span> Peta Ingatan Teks Deskripsi Kelas VII
+            </h4>
+            <ul class="space-y-2.5 text-sm text-slate-800">
+              <li class="flex items-start gap-2.5 bg-white/80 p-3 rounded-xl">
+                <span class="font-extrabold text-pastelPurple-600">✔</span>
+                <span><strong>Hakikat:</strong> Melukiskan objek khusus secara rinci sehingga melibatkan pancaindra pembaca.</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-white/80 p-3 rounded-xl">
+                <span class="font-extrabold text-skyPastel-600">✔</span>
+                <span><strong>3 Struktur Wajib:</strong> Identifikasi (gambaran umum) → Deskripsi Bagian (perincian) → Simpulan/Kesan.</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-white/80 p-3 rounded-xl">
+                <span class="font-extrabold text-amber-600">✔</span>
+                <span><strong>Kebahasaan Penting:</strong> Kalimat perincian, majas personifikasi, huruf kapital nama geografis, dan kata depan <em>di/ke/dari</em> ditulis terpisah.</span>
+              </li>
+            </ul>
+          </div>
+        `
+      }
+    };
+
+    // Data Simulasi Interaktif 4 Langkah
+    const SIMULASI_STEPS = [
+      {
+        stepTitle: 'Langkah 1: Menentukan Citraan Pancaindra',
+        contoh: 'Contoh: "Aroma kopi robusta Lampung yang harum semerbak tercium dari kedai di pinggir jalan." → Melibatkan indra penciuman.',
+        soal: 'Perhatikan kalimat berikut: "Gemerisik dedaunan pohon kelapa dan deburan ombak Pantai Kalianda terdengar begitu menenangkan." Kalimat tersebut dominan melibatkan citraan pancaindra...',
+        options: [
+          { text: 'Indra Penglihatan', correct: false, feedback: 'Kurang tepat. Kata kunci pada kalimat adalah "gemerisik" dan "terdengar", yang berkaitan dengan suara.' },
+          { text: 'Indra Pendengaran', correct: true, feedback: 'Tepat sekali! Kata "gemerisik", "deburan", dan "terdengar" merangsang indra pendengaran pembaca.' },
+          { text: 'Indra Pengecapan', correct: false, feedback: 'Belum tepat. Indra pengecapan berkaitan dengan rasa makanan atau minuman (manis, gurih, pedas).' }
+        ]
+      },
+      {
+        stepTitle: 'Langkah 2: Mengidentifikasi Struktur Teks',
+        contoh: 'Contoh: Paragraf yang menyebutkan lokasi, asal-usul, dan nama objek termasuk bagian Identifikasi.',
+        soal: 'Bacalah kutipan berikut: "Menara Siger berdiri megah di atas bukit Kecamatan Bakauheni, Kabupaten Lampung Selatan. Bangunan berwarna kuning keemasan ini menjadi titik nol Pulau Sumatra bagian selatan." Kutipan tersebut termasuk struktur bagian...',
+        options: [
+          { text: 'Identifikasi (Gambaran Umum)', correct: true, feedback: 'Hebat! Paragraf tersebut memperkenalkan nama objek, lokasi (Bakauheni, Lampung Selatan), dan gambaran umumnya.' },
+          { text: 'Deskripsi Bagian', correct: false, feedback: 'Belum tepat. Paragraf ini baru memperkenalkan lokasi dan identitas umum, belum memerinci bagian dalam menara.' },
+          { text: 'Simpulan / Kesan', correct: false, feedback: 'Kurang tepat. Simpulan berada di akhir teks dan berisi kekaguman atau pesan penutup.' }
+        ]
+      },
+      {
+        stepTitle: 'Langkah 3: Mengenali Majas Personifikasi',
+        contoh: 'Contoh: "Angin malam berbisik lembut di telingaku." (Angin diumpamakan bisa berbisik seperti manusia).',
+        soal: 'Manakah kalimat di bawah ini yang menggunakan majas personifikasi untuk melukiskan keindahan alam?',
+        options: [
+          { text: 'Air laut di teluk itu berwarna biru kehijauan dan sangat bersih.', correct: false, feedback: 'Kalimat ini adalah kalimat perincian biasa (denotatif), belum mengandung majas personifikasi.' },
+          { text: 'Pucuk-pucuk pohon bakau menari-nari riang menyambut datangnya pagi.', correct: true, feedback: 'Luar biasa! Pohon bakau (benda mati/tumbuhan) dilukiskan "menari-nari riang" layaknya manusia.' },
+          { text: 'Banyak wisatawan datang ke Kalianda pada hari libur sekolah.', correct: false, feedback: 'Kalimat tersebut merupakan kalimat berita biasa.' }
+        ]
+      },
+      {
+        stepTitle: 'Langkah 4: Menyunting Kata Depan "di"',
+        contoh: 'Contoh: "di sekolah" (terpisah karena menunjukkan tempat), sedangkan "dibaca" (serangkai karena imbuhan kata kerja).',
+        soal: 'Manakah penulisan kata depan "di" yang paling tepat sesuai kaidah EYD V?',
+        options: [
+          { text: 'Kami berwisata kepantai dan berfoto disamping Menara Siger.', correct: false, feedback: 'Masih keliru. Seharusnya "ke pantai" dan "di samping" ditulis terpisah.' },
+          { text: 'Para siswa SMPN 2 Kalianda berkumpul di halaman sekolah sebelum berangkat ke pantai.', correct: true, feedback: 'Sempurna! "di halaman" dan "ke pantai" menunjukkan tempat/arah sehingga wajib ditulis terpisah.' },
+          { text: 'Pemandangan indah itu dapat di nikmati dari atas bukit.', correct: false, feedback: 'Kurang tepat. Kata "dinikmati" adalah kata kerja pasif (imbuhan di-), jadi harus ditulis serangkai.' }
+        ]
+      }
+    ];
+
+    // Data 10 PG + 5 Benar/Salah + 5 Uraian untuk Evaluasi Akhir
+    const EVAL_PG = [
+      {
+        q: '1. Tujuan utama penulis menyusun teks deskripsi adalah...',
+        opts: [
+          'Menceritakan urutan peristiwa sejarah dari awal hingga akhir',
+          'Menggambarkan objek secara terperinci sehingga pembaca seolah melihat dan merasakannya sendiri',
+          'Membujuk pembaca agar membeli suatu produk perdagangan',
+          'Menjelaskan langkah-langkah membuat kerajinan tangan secara berurutan'
+        ],
+        ans: 1,
+        pembahasan: 'Teks deskripsi bertujuan melukiskan objek secara konkret dan rinci agar pembaca seolah-olah melihat, mendengar, dan merasakan objek tersebut.'
+      },
+      {
+        q: '2. Bacalah kutipan berikut!\n"Gunung Rajabasa menjulang gagah di sisi timur Kota Kalianda. Puncaknya sering diselimuti kabut tipis berwarna putih kapas pada pagi hari." Objek yang dideskripsikan adalah...',
+        opts: ['Kota Kalianda', 'Kabut tipis', 'Gunung Rajabasa', 'Pagi hari'],
+        ans: 2,
+        pembahasan: 'Fokus utama yang dilukiskan ciri fisik dan letaknya pada kutipan tersebut adalah Gunung Rajabasa.'
+      },
+      {
+        q: '3. Struktur teks deskripsi secara berurutan yang tepat adalah...',
+        opts: [
+          'Identifikasi – Deskripsi Bagian – Simpulan/Kesan',
+          'Orientasi – Komplikasi – Resolusi',
+          'Tujuan – Bahan dan Alat – Langkah-langkah',
+          'Pernyataan Umum – Deretan Penjelas – Interpretasi'
+        ],
+        ans: 0,
+        pembahasan: 'Struktur teks deskripsi terdiri atas Identifikasi (gambaran umum), Deskripsi Bagian (perincian), dan Simpulan/Kesan.'
+      },
+      {
+        q: '4. Kalimat yang melibatkan citraan penglihatan adalah...',
+        opts: [
+          'Suara kicau burung camar terdengar bersahut-sahutan di tepi dermaga.',
+          'Udara pegunungan terasa dingin menusuk hingga ke tulang.',
+          'Pasir pantainya tampak putih bersih berkilau diterpa cahaya mentari.',
+          'Harum aroma seruit ikan bakar menggugah selera makan siang kami.'
+        ],
+        ans: 2,
+        pembahasan: 'Kata "tampak putih bersih berkilau" ditangkap oleh indra penglihatan (mata).'
+      },
+      {
+        q: '5. Perhatikan kalimat umum berikut: "Kucing peliharaanku sangat lincah." Kalimat perincian yang tepat untuk mengonkretkan kalimat tersebut adalah...',
+        opts: [
+          'Kucing itu bernama Si Belang dan berbulu cokelat.',
+          'Ia suka melompat-lompat mengejar bola benang dan berlari gesit di halaman rumah.',
+          'Kucingku diberi makan ikan setiap pagi dan sore hari.',
+          'Semua anggota keluargaku sangat menyayangi kucing itu.'
+        ],
+        ans: 1,
+        pembahasan: 'Kalimat B memerinci secara konkret bukti perilaku "lincah" (melompat-lompat, mengejar bola, berlari gesit).'
+      },
+      {
+        q: '6. Kalimat berikut yang mengandung majas personifikasi adalah...',
+        opts: [
+          'Pantai Bagus memiliki hamparan pasir yang sangat luas.',
+          'Rombongan siswa kelas VII tiba di lokasi wisata pukul 08.00 WIB.',
+          'Ombak kecil berlarian mengejar kaki kami di bibir pantai.',
+          'Air kelapa muda terasa sangat segar diminum saat cuaca terik.'
+        ],
+        ans: 2,
+        pembahasan: '"Ombak kecil berlarian mengejar kaki" mengumpamakan ombak seolah manusia yang bisa berlari dan mengejar (majas personifikasi).'
+      },
+      {
+        q: '7. Penulisan kata depan "di" yang benar terdapat pada kalimat...',
+        opts: [
+          'Kain tapis Lampung disimpan rapi didalam lemari kaca.',
+          'Para wisatawan beristirahat di pendopo yang menghadap ke laut.',
+          'Pemandangan matahari terbenam sangat indah di lihat dari dermaga.',
+          'Kami membeli oleh-oleh khas Lampung dipasar seni.'
+        ],
+        ans: 1,
+        pembahasan: '"di pendopo" menunjukkan keterangan tempat sehingga kata depan "di" ditulis terpisah. Sedangkan "disimpan" dan "dilihat" adalah imbuhan (serangkai).'
+      },
+      {
+        q: '8. Penulisan huruf kapital yang tepat untuk nama geografis sesuai EYD V adalah...',
+        opts: [
+          'Kami menyeberangi selat Sunda menuju pelabuhan Bakauheni.',
+          'Kami menyeberangi Selat Sunda menuju Pelabuhan Bakauheni.',
+          'Kami menyeberangi Selat sunda menuju pelabuhan bakauheni.',
+          'Kami menyeberangi selat sunda menuju Pelabuhan bakauheni.'
+        ],
+        ans: 1,
+        pembahasan: 'Nama diri geografi beserta jenisnya (Selat Sunda, Pelabuhan Bakauheni) diawali huruf kapital pada setiap unsurnya.'
+      },
+      {
+        q: '9. "Sungguh pengalaman yang tak terlupakan dapat menyaksikan keindahan kain Tapis Lampung secara langsung. Warisan budaya ini wajib kita lestarikan." Kutipan tersebut merupakan bagian...',
+        opts: ['Identifikasi', 'Deskripsi Manfaat', 'Deskripsi Bagian', 'Simpulan / Kesan'],
+        ans: 3,
+        pembahasan: 'Kalimat tersebut berisi ungkapan kekaguman dan ajakan penutup, sehingga merupakan struktur Simpulan/Kesan.'
+      },
+      {
+        q: '10. Ciri objek yang dideskripsikan dalam teks deskripsi adalah bersifat khusus, artinya...',
+        opts: [
+          'Membahas seluruh pantai yang ada di dunia secara ilmiah',
+          'Objek yang dibahas spesifik/tertentu dan dilukiskan berdasarkan pengamatan penulis',
+          'Hanya boleh menceritakan benda-benda antik di museum',
+          'Menggunakan istilah-istilah asing yang sulit dipahami pembaca'
+        ],
+        ans: 1,
+        pembahasan: 'Objek teks deskripsi bersifat khusus/spesifik (misalnya: Sekolahku SMPN 2 Kalianda) bukan gambaran ensiklopedis yang terlalu umum.'
+      }
+    ];
+
+    const EVAL_BS = [
+      {
+        q: '11. Teks deskripsi hanya melibatkan indra penglihatan saja tanpa melibatkan indra pendengaran atau perabaan.',
+        ans: false,
+        pembahasan: 'SALAH. Teks deskripsi melibatkan berbagai pancaindra (penglihatan, pendengaran, penciuman, pengecapan, dan perabaan) agar objek terasa hidup.'
+      },
+      {
+        q: '12. Bagian Identifikasi dalam teks deskripsi berisi pengenalan nama objek, lokasi, dan gambaran umum objek.',
+        ans: true,
+        pembahasan: 'BENAR. Identifikasi merupakan bagian pembuka yang memperkenalkan identitas dan gambaran umum objek.'
+      },
+      {
+        q: '13. Kata "dikalianda" merupakan penulisan kata depan yang sudah sesuai dengan kaidah bahasa Indonesia.',
+        ans: false,
+        pembahasan: 'SALAH. Seharusnya ditulis "di Kalianda" (terpisah karena kata depan tempat, dan huruf K kapital karena nama kota).'
+      },
+      {
+        q: '14. Majas personifikasi adalah gaya bahasa yang mengumpamakan benda mati seolah-olah bertingkah laku seperti manusia.',
+        ans: true,
+        pembahasan: 'BENAR. Contohnya: "Angin pantai membelai rambutku dengan lembut."'
+      },
+      {
+        q: '15. Kalimat perincian berfungsi memperjelas kata sifat yang masih umum agar lebih konkret dan mudah dibayangkan.',
+        ans: true,
+        pembahasan: 'BENAR. Kalimat perincian membuat gambaran objek menjadi konkret dan jelas.'
+      }
+    ];
+
+    const EVAL_URAIAN = [
+      {
+        q: '16. Jelaskan apa yang dimaksud dengan teks deskripsi menggunakan bahasamu sendiri!',
+        rubrik: 'Teks deskripsi adalah teks yang menggambarkan suatu objek, tempat, atau suasana secara terperinci sehingga pembaca seolah-olah melihat, mendengar, dan merasakan langsung objek tersebut.'
+      },
+      {
+        q: '17. Sebutkan dan jelaskan secara singkat 3 struktur teks deskripsi!',
+        rubrik: '1) Identifikasi: pengenalan nama dan gambaran umum objek. 2) Deskripsi Bagian: perincian bagian-bagian objek secara mendalam. 3) Simpulan/Kesan: kesan umum atau kekaguman penulis.'
+      },
+      {
+        q: '18. Ubahlah kalimat umum "Suasana kelas VII SMPN 2 Kalianda sangat nyaman" menjadi 2 kalimat perincian yang konkret!',
+        rubrik: 'Contoh jawaban: Ruang kelas VII tampak bersih dengan lantai keramik yang mengilap dan dinding bercat cerah. Hiasan dinding karya siswa tertata rapi sehingga membuat kami betah belajar.'
+      },
+      {
+        q: '19. Buatlah 1 contoh kalimat bermajas personifikasi yang bertema keindahan alam pantai atau gunung!',
+        rubrik: 'Contoh jawaban: "Matahari pagi tersenyum hangat dari balik puncak Gunung Rajabasa menyapa warga Kalianda."'
+      },
+      {
+        q: '20. Perbaikilah kesalahan ejaan (huruf kapital dan kata depan) pada kalimat berikut: "kemarin kami berkunjung kepantai minangrua yang terletak dilampung selatan."',
+        rubrik: 'Perbaikan tepat: "Kemarin kami berkunjung ke Pantai Minangrua yang terletak di Lampung Selatan."'
+      }
+    ];
+
+    // =========================================================================
+    // 5. RENDER MENU NAVIGASI & ROUTING HALAMAN
+    // =========================================================================
+    function renderNavMenu() {
+      const container = document.getElementById('nav-menu-container');
+      container.innerHTML = MENU_ITEMS.map(item => {
+        const active = appState.currentPage === item.id;
+        return `
+          <button onclick="navigateTo('${item.id}')"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-heading font-extrabold text-xs sm:text-sm transition-all whitespace-nowrap
+            ${active
+              ? 'bg-pastelPurple-600 text-white shadow-md scale-[1.03]'
+              : 'bg-white/90 hover:bg-pastelPurple-100 text-slate-700 border border-pastelPurple-200'}">
+            <span>${item.icon}</span>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateStarCounter() {
+      const totalStars = Object.values(appState.stars).filter(Boolean).length;
+      const el = document.getElementById('header-star-count');
+      if (el) el.textContent = totalStars;
+    }
+
+    function navigateTo(pageId) {
+      playSfx('click');
+      if (appState.currentPage === 'materi' && pageId !== 'materi') {
+        stopNarator();
+      }
+      appState.currentPage = pageId;
+      renderNavMenu();
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentPage() {
+      const main = document.getElementById('app-content');
+      switch (appState.currentPage) {
+        case 'pembuka': main.innerHTML = renderHalamanPembuka(); break;
+        case 'petunjuk': main.innerHTML = renderPetunjuk(); break;
+        case 'tujuan': main.innerHTML = renderTujuan(); break;
+        case 'materi': main.innerHTML = renderMateri(); break;
+        case 'simulasi': main.innerHTML = renderSimulasi(); break;
+        case 'praktik': main.innerHTML = renderPraktik(); break;
+        case 'game': main.innerHTML = renderGameHub(); break;
+        case 'lkpd': main.innerHTML = renderLKPD(); break;
+        case 'evaluasi': main.innerHTML = renderEvaluasi(); break;
+        case 'profil': main.innerHTML = renderProfil(); break;
+        default: main.innerHTML = renderHalamanPembuka();
+      }
+    }
+
+    // =========================================================================
+    // MENU 1: HALAMAN PEMBUKA (BERANDA)
+    // =========================================================================
+    function renderHalamanPembuka() {
+      return `
+      <section class="page-transition">
+        <div class="card-3d rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-white via-pastelPurple-50/70 to-skyPastel-50/80 relative overflow-hidden">
+          <!-- Ornamen Lingkaran Pastel -->
+          <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-sunYellow-200/40 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-pastelPurple-200/50 blur-2xl pointer-events-none"></div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+            <!-- Kolom Teks Identitas & Tombol Mulai -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-pastelPurple-600 text-white font-heading font-extrabold text-xs sm:text-sm shadow-sm">
+                  ✨ Kurikulum Merdeka • Fase D
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-skyPastel-500 text-white font-heading font-extrabold text-xs sm:text-sm shadow-sm">
+                  🏫 SMP Negeri 2 Kalianda
+                </span>
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight">
+                Jelajah Kata & Keindahan Alam dalam <span class="text-transparent bg-clip-text bg-gradient-to-r from-pastelPurple-600 via-skyPastel-600 to-pastelPurple-700">Teks Deskripsi</span>
+              </h2>
+
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Selamat datang, Sobat Literasi Kelas VII! Mari belajar melukiskan pesona keindahan Nusantara dan wisata Kalianda menggunakan kata-kata indah, pancaindra, permainan seru, dan simulasi interaktif.
+              </p>
+
+              <!-- Kartu Identitas Guru & Mapel -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0">
+                <div class="bg-white/95 p-3 rounded-2xl border-2 border-pastelPurple-200 shadow-sm">
+                  <div class="text-xs text-slate-500 font-semibold">Guru Pengampu</div>
+                  <div class="font-heading font-extrabold text-pastelPurple-700 text-sm sm:text-base">Ibu Nurondiyah</div>
+                </div>
+                <div class="bg-white/95 p-3 rounded-2xl border-2 border-skyPastel-200 shadow-sm">
+                  <div class="text-xs text-slate-500 font-semibold">Mata Pelajaran</div>
+                  <div class="font-heading font-extrabold text-skyPastel-700 text-sm sm:text-base">Bahasa Indonesia</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-white/95 p-3 rounded-2xl border-2 border-sunYellow-300 shadow-sm">
+                  <div class="text-xs text-slate-500 font-semibold">Sasaran Kelas</div>
+                  <div class="font-heading font-extrabold text-amber-700 text-sm sm:text-base">Kelas VII (Fase D)</div>
+                </div>
+              </div>
+
+              <!-- Tombol Aksi Utama Besar -->
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <button onclick="navigateTo('tujuan')" class="btn-3d w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-pastelPurple-600 to-skyPastel-500 hover:from-pastelPurple-700 hover:to-skyPastel-600 border-pastelPurple-800 text-white font-heading font-black text-lg shadow-lg flex items-center justify-center gap-2.5 animate-pulse-glow">
+                  <span>🚀</span>
+                  <span>Mulai Belajar Sekarang</span>
+                </button>
+
+                <button id="hero-music-btn" onclick="toggleBgMusic()" class="btn-3d w-full sm:w-auto px-6 py-4 rounded-2xl bg-sunYellow-300 hover:bg-sunYellow-400 border-amber-500 text-slate-900 font-heading font-extrabold text-base shadow-md flex items-center justify-center gap-2">
+                  <span>${appState.musicPlaying ? '⏸️' : '🎵'}</span>
+                  <span>${appState.musicPlaying ? 'Matikan Musik Pembuka' : 'Putar Musik Pembuka'}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kolom Ilustrasi Kartun 3D Siswa SMP -->
+            <div class="lg:col-span-5">
+              <div class="bg-white/70 rounded-3xl p-4 border-2 border-white shadow-inner">
+                ${getStudents3DSVG()}
+                <div class="text-center mt-2">
+                  <span class="inline-block px-4 py-1 rounded-full bg-pastelPurple-100 text-pastelPurple-800 font-bold text-xs">
+                    "Belajar Bahasa Indonesia Jadi Seru, Kreatif, & Menyenangkan!"
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pintasan Cepat 4 Pilar Aktivitas -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-pastelPurple-200/70">
+            <button onclick="navigateTo('materi')" class="p-4 rounded-2xl bg-white hover:bg-pastelPurple-50 border-2 border-pastelPurple-200 text-left transition group">
+              <div class="text-2xl mb-1 group-hover:scale-110 transition-transform">🎧</div>
+              <div class="font-heading font-extrabold text-slate-800">Materi + Audio</div>
+              <div class="text-xs text-slate-500 mt-0.5">Lengkap dengan narator suara</div>
+            </button>
+            <button onclick="navigateTo('simulasi')" class="p-4 rounded-2xl bg-white hover:bg-skyPastel-50 border-2 border-skyPastel-200 text-left transition group">
+              <div class="text-2xl mb-1 group-hover:scale-110 transition-transform">🔬</div>
+              <div class="font-heading font-extrabold text-slate-800">Simulasi Bertahap</div>
+              <div class="text-xs text-slate-500 mt-0.5">Latihan analisis terbimbing</div>
+            </button>
+            <button onclick="navigateTo('game')" class="p-4 rounded-2xl bg-white hover:bg-sunYellow-100 border-2 border-sunYellow-300 text-left transition group">
+              <div class="text-2xl mb-1 group-hover:scale-110 transition-transform">🎮</div>
+              <div class="font-heading font-extrabold text-slate-800">5 Game Edukasi</div>
+              <div class="text-xs text-slate-500 mt-0.5">Kumpulkan 5 Bintang Emas</div>
+            </button>
+            <button onclick="navigateTo('lkpd')" class="p-4 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-emerald-200 text-left transition group">
+              <div class="text-2xl mb-1 group-hover:scale-110 transition-transform">📝</div>
+              <div class="font-heading font-extrabold text-slate-800">LKPD & Evaluasi</div>
+              <div class="text-xs text-slate-500 mt-0.5">Skor otomatis & cetak PDF</div>
+            </button>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    // =========================================================================
+    // MENU 2: PETUNJUK PENGGUNAAN
+    // =========================================================================
+    function renderPetunjuk() {
+      const guides = [
+        { icon: '🏠', title: '1. Beranda', desc: 'Halaman pembuka yang menampilkan identitas media, tombol mulai belajar, dan tombol musik latar.' },
+        { icon: '🧭', title: '2. Petunjuk Penggunaan', desc: 'Panduan lengkap fungsi tombol navigasi, kontrol audio, serta cara mengerjakan latihan.' },
+        { icon: '🎯', title: '3. Tujuan Pembelajaran', desc: 'Memuat Capaian Pembelajaran Fase D, tujuan belajar, pemahaman bermakna, dan pertanyaan pemantik.' },
+        { icon: '📖', title: '4. Materi Pembelajaran', desc: 'Berisi konsep, ciri, struktur, kaidah kebahasaan, contoh teks, dan tombol narator suara Bahasa Indonesia.' },
+        { icon: '🔬', title: '5. Simulasi Interaktif', desc: 'Latihan 4 tahap sebagai detektif bahasa dengan umpan balik langsung di setiap langkah.' },
+        { icon: '✍️', title: '6. Praktik Mandiri', desc: 'Wadah menulis teks deskripsi individu & kelompok yang dapat ditampilkan menjadi kartu karya indah.' },
+        { icon: '🎮', title: '7. Game Edukasi', desc: '5 permainan interaktif seru untuk mengumpulkan hingga 5 Bintang Prestasi.' },
+        { icon: '📝', title: '8. LKPD Digital', desc: 'Lembar kerja digital yang dapat diisi langsung, diperiksa otomatis, dan dicetak ke PDF.' },
+        { icon: '🏆', title: '9. Evaluasi Akhir', desc: 'Terdiri atas 10 PG, 5 Benar/Salah, dan 5 Uraian lengkap dengan skor otomatis dan pembahasan.' },
+        { icon: '👩‍🏫', title: '10. Profil Pengembang', desc: 'Informasi profil Ibu Nurondiyah (SMPN 2 Kalianda) serta daftar referensi kurikulum.' }
+      ];
+
+      return `
+      <section class="page-transition space-y-6">
+        <div class="card-3d rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-pastelPurple-100 pb-4 mb-6">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-skyPastel-100 text-skyPastel-700 font-extrabold text-xs">Panduan Siswa</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">🧭 Petunjuk Penggunaan MPI</h2>
+            </div>
+            <button onclick="navigateTo('tujuan')" class="btn-3d px-5 py-2.5 rounded-2xl bg-pastelPurple-600 border-pastelPurple-800 text-white font-bold text-sm">
+              Lanjut ke Tujuan Belajar →
+            </button>
+          </div>
+
+          <!-- Petunjuk Navigasi & Audio -->
+          <div class="grid md:grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-2xl bg-pastelPurple-50 border-2 border-pastelPurple-200">
+              <h3 class="font-heading font-extrabold text-pastelPurple-800 flex items-center gap-2"><span>🖱️</span> Tombol Navigasi</h3>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">Gunakan deretan tombol menu di bagian atas layar untuk berpindah antarhalaman kapan saja. Pada layar HP, geser bar menu ke kanan atau kiri.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-skyPastel-50 border-2 border-skyPastel-200">
+              <h3 class="font-heading font-extrabold text-skyPastel-800 flex items-center gap-2"><span>🔊</span> Fitur Audio & Musik</h3>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">Klik ikon <strong>Musik</strong> di pojok kanan atas untuk menyalakan/mematikan musik latar. Di menu Materi, gunakan tombol <strong>Dengarkan</strong> untuk mendengar narasi.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sunYellow-100 border-2 border-sunYellow-300">
+              <h3 class="font-heading font-extrabold text-amber-900 flex items-center gap-2"><span>✅</span> Mengerjakan Latihan</h3>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">Bacalah petunjuk di setiap Simulasi, Game, LKPD, dan Evaluasi. Klik tombol <strong>Periksa Jawaban</strong> atau <strong>Selesai</strong> untuk melihat skor dan pembahasan.</p>
+            </div>
+          </div>
+
+          <!-- Daftar 10 Menu -->
+          <h3 class="font-heading font-extrabold text-lg text-slate-800 mb-3">📚 Mengenal 10 Menu Utama MPI</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${guides.map(g => `
+              <div class="p-4 rounded-2xl bg-white border border-pastelPurple-200 hover:border-pastelPurple-400 transition flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-pastelPurple-100 flex items-center justify-center text-xl shrink-0">${g.icon}</div>
+                <div>
+                  <h4 class="font-heading font-extrabold text-slate-800 text-sm">${g.title}</h4>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">${g.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>`;
+    }
+
+    // =========================================================================
+    // MENU 3: TUJUAN PEMBELAJARAN
+    // =========================================================================
+    function renderTujuan() {
+      const pemantikList = [
+        {
+          q: '1. Pernahkah kamu menceritakan keindahan pantai atau tempat wisata di Kalianda kepada temanmu sehingga ia ikut membayangkannya?',
+          hint: '💡 Petunjuk Berpikir: Ketika kamu menjelaskan warna air laut, hembusan angin, dan suara ombak secara rinci, saat itulah kamu sedang mempraktikkan teks deskripsi secara lisan!'
+        },
+        {
+          q: '2. Mengapa kalimat "Pantai itu sangat indah" terasa kurang hidup dibandingkan "Air laut biru toska berkilau memantulkan cahaya mentari pagi"?',
+          hint: '💡 Petunjuk Berpikir: Kalimat kedua menggunakan kata konkret dan perincian visual yang merangsang indra penglihatan pembaca.'
+        },
+        {
+          q: '3. Bagaimana cara memilih kata yang tepat agar pembaca ikut merasakan suasana tempat yang kita tulis?',
+          hint: '💡 Petunjuk Berpikir: Libatkan pancaindra (lihat, dengar, cium, raba, kecap) serta gunakan majas personifikasi.'
+        }
+      ];
+
+      return `
+      <section class="page-transition space-y-6">
+        <div class="card-3d rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-pastelPurple-100 pb-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-pastelPurple-100 text-pastelPurple-700 font-extrabold text-xs">Kurikulum Merdeka • Fase D</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">🎯 Tujuan Pembelajaran</h2>
+            </div>
+            <button onclick="navigateTo('materi')" class="btn-3d px-5 py-2.5 rounded-2xl bg-skyPastel-500 border-skyPastel-700 text-white font-bold text-sm">
+              Masuk ke Materi Pembelajaran →
+            </button>
+          </div>
+
+          <!-- Capaian Pembelajaran & Tujuan -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-pastelPurple-50 to-white border-2 border-pastelPurple-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-2xl">📜</span>
+                <h3 class="font-heading font-extrabold text-lg text-pastelPurple-800">Capaian Pembelajaran (CP) Fase D</h3>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Peserta didik mampu memahami, menganalisis, dan memaknai informasi berupa gagasan, pikiran, perasaan, dan pandangan dari <strong>teks deskripsi</strong> dalam bentuk audiovisual maupun aural, serta mampu menulis dan menyajikan teks deskripsi secara kreatif, logis, dan indah sesuai kaidah kebahasaan.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-skyPastel-50 to-white border-2 border-skyPastel-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-2xl">🎓</span>
+                <h3 class="font-heading font-extrabold text-lg text-skyPastel-800">Tujuan Pembelajaran</h3>
+              </div>
+              <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+                <li>Mengidentifikasi pengertian, tujuan, dan ciri-ciri teks deskripsi dengan tepat.</li>
+                <li>Menelaah struktur teks deskripsi (<em>Identifikasi, Deskripsi Bagian, Simpulan/Kesan</em>).</li>
+                <li>Menganalisis kaidah kebahasaan (citraan pancaindra, kalimat perincian, majas personifikasi, dan kata depan <em>di/ke/dari</em>).</li>
+                <li>Menulis teks deskripsi bertema pesona alam/budaya Indonesia secara runtut dan kreatif.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pemahaman Bermakna -->
+          <div class="p-5 rounded-2xl bg-sunYellow-100 border-2 border-sunYellow-300 flex items-start gap-3.5">
+            <span class="text-3xl">🌟</span>
+            <div>
+              <h3 class="font-heading font-extrabold text-amber-900 text-base sm:text-lg">Pemahaman Bermakna</h3>
+              <p class="text-sm text-slate-800 mt-1 leading-relaxed">
+                Keterampilan mendeskripsikan suatu objek membantu kita berkomunikasi secara jelas, memperkenalkan kekayaan alam serta budaya daerah Kalianda dan Indonesia kepada dunia, sekaligus menumbuhkan rasa cinta tanah air.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pertanyaan Pemantik Interaktif -->
+          <div>
+            <h3 class="font-heading font-extrabold text-lg text-slate-800 mb-3">💭 Pertanyaan Pemantik (Klik kartu untuk membuka petunjuk berpikir!)</h3>
+            <div class="space-y-3">
+              ${pemantikList.map((item, idx) => `
+                <div onclick="togglePemantik(${idx})" class="cursor-pointer p-4 rounded-2xl bg-white border-2 border-pastelPurple-200 hover:border-pastelPurple-500 transition shadow-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">${item.q}</p>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-pastelPurple-100 text-pastelPurple-700 shrink-0">Klik Refleksi</span>
+                  </div>
+                  <div id="pemantik-hint-${idx}" class="hidden mt-3 pt-3 border-t border-pastelPurple-100 text-sm text-pastelPurple-800 bg-pastelPurple-50/70 p-3 rounded-xl">
+                    ${item.hint}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function togglePemantik(idx) {
+      playSfx('click');
+      const el = document.getElementById(`pemantik-hint-${idx}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // MENU 4: MATERI PEMBELAJARAN + PANEL NARATOR AUDIO BAHASA INDONESIA
+    // =========================================================================
+    function renderMateri() {
+      const tabs = [
+        { id: 'pengertian', label: '1. Pengertian & Tujuan' },
+        { id: 'ciri', label: '2. Ciri-Ciri' },
+        { id: 'struktur', label: '3. Struktur Teks' },
+        { id: 'kebahasaan', label: '4. Kebahasaan' },
+        { id: 'contoh', label: '5. Contoh & Analisis' },
+        { id: 'rangkuman', label: '6. Rangkuman' }
+      ];
+      const currentTab = MATERI_DATA[appState.activeMateriTab] || MATERI_DATA.pengertian;
+
+      return `
+      <section class="page-transition space-y-5">
+        <!-- PANEL KONTROL AUDIO NARATOR MATERI -->
+        <div class="card-3d rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-pastelPurple-600 via-pastelPurple-500 to-skyPastel-500 text-white">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shrink-0">
+                🎙️
+              </div>
+              <div>
+                <h3 class="font-heading font-extrabold text-base sm:text-lg">Narator Suara Bahasa Indonesia</h3>
+                <p id="narator-status-text" class="text-xs sm:text-sm text-pastelPurple-100">Klik "Dengarkan Materi" untuk mendengarkan penjelasan subbab ini.</p>
+              </div>
+            </div>
+
+            <!-- Tombol-tombol Kontrol Audio Narator -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="playCurrentMateriAudio()" class="px-4 py-2.5 rounded-xl bg-sunYellow-300 hover:bg-sunYellow-400 text-slate-900 font-heading font-extrabold text-xs sm:text-sm shadow flex items-center gap-1.5 transition">
+                <span>▶️</span> Dengarkan Materi
+              </button>
+              <button onclick="pauseOrResumeNarator()" class="px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                <span>⏯️</span> Jeda / Lanjutkan
+              </button>
+              <button onclick="restartNarator()" class="px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                <span>🔄</span> Ulangi Audio
+              </button>
+              <div class="flex items-center gap-1.5 bg-white/15 px-3 py-2 rounded-xl text-xs font-bold">
+                <span>🔊</span>
+                <input type="range" min="0.1" max="1" step="0.1" value="${appState.ttsVolume}" onchange="appState.ttsVolume=parseFloat(this.value)" title="Volume Narator" class="w-16 accent-sunYellow-300 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTEN MATERI SISTEMATIS -->
+        <div class="card-3d rounded-3xl p-5 sm:p-8">
+          <!-- Sub-Navigasi Materi -->
+          <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b-2 border-pastelPurple-100">
+            ${tabs.map(t => `
+              <button onclick="switchMateriTab('${t.id}')"
+                class="px-4 py-2.5 rounded-2xl font-heading font-extrabold text-xs sm:text-sm transition
+                ${appState.activeMateriTab === t.id
+                  ? 'bg-pastelPurple-600 text-white shadow-md'
+                  : 'bg-pastelPurple-50 hover:bg-pastelPurple-100 text-pastelPurple-800 border border-pastelPurple-200'}">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Header Subbab -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-skyPastel-100 text-skyPastel-700 font-extrabold text-xs">${currentTab.badge}</span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">${currentTab.title}</h2>
+            </div>
+          </div>
+
+          <!-- Isi Materi -->
+          <div class="mt-4">
+            ${currentTab.html}
+          </div>
+
+          <!-- Navigasi Bawah Materi -->
+          <div class="mt-8 pt-5 border-t border-pastelPurple-100 flex flex-wrap justify-between items-center gap-3">
+            <span class="text-xs text-slate-500 font-semibold">💡 Sudah paham materinya? Yuk uji kemampuanmu di Simulasi Interaktif!</span>
+            <button onclick="navigateTo('simulasi')" class="btn-3d px-6 py-3 rounded-2xl bg-pastelPurple-600 border-pastelPurple-800 text-white font-heading font-extrabold text-sm">
+              Lanjut ke Simulasi Interaktif →
+            </button>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function switchMateriTab(tabId) {
+      playSfx('click');
+      stopNarator();
+      appState.activeMateriTab = tabId;
+      renderCurrentPage();
+    }
+
+    function playCurrentMateriAudio() {
+      const currentTab = MATERI_DATA[appState.activeMateriTab] || MATERI_DATA.pengertian;
+      speakIndonesian(currentTab.audioText);
+    }
+
+    // =========================================================================
+    // MENU 5: SIMULASI INTERAKTIF ("DETEKTIF PANCAINDRA & STRUKTUR TEKS")
+    // =========================================================================
+    function renderSimulasi() {
+      const step = SIMULASI_STEPS[appState.simStep];
+      const userChoice = appState.simAnswered[appState.simStep];
+
+      return `
+      <section class="page-transition space-y-6">
+        <div class="card-3d rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-pastelPurple-100 pb-4 mb-6">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-skyPastel-100 text-skyPastel-700 font-extrabold text-xs">Simulasi Bertahap 4 Langkah</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">🔬 Detektif Pancaindra & Struktur Teks</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-2xl bg-sunYellow-100 border-2 border-sunYellow-400 font-heading font-extrabold text-amber-900 text-sm">
+                Skor Simulasi: ${appState.simScore} / 100
+              </div>
+              <button onclick="resetSimulasi()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+                🔄 Ulangi
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar 4 Langkah -->
+          <div class="grid grid-cols-4 gap-2 mb-6">
+            ${SIMULASI_STEPS.map((s, idx) => `
+              <button onclick="appState.simStep=${idx}; renderCurrentPage();"
+                class="p-2.5 rounded-xl text-center font-heading font-extrabold text-xs transition border-2
+                ${idx === appState.simStep
+                  ? 'bg-pastelPurple-600 text-white border-pastelPurple-700 shadow'
+                  : appState.simAnswered[idx] !== null
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                    : 'bg-white text-slate-500 border-slate-200'}">
+                Tahap ${idx + 1} ${appState.simAnswered[idx] !== null ? '✓' : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Contoh Pengerjaan Terbimbing -->
+          <div class="p-4 rounded-2xl bg-skyPastel-50 border-2 border-skyPastel-200 mb-5">
+            <div class="text-xs font-extrabold uppercase text-skyPastel-700 mb-1">💡 Panduan & Contoh Pengerjaan:</div>
+            <p class="text-sm text-slate-800 font-medium">${step.contoh}</p>
+          </div>
+
+          <!-- Tantangan Tahap Aktif -->
+          <div class="p-5 rounded-2xl bg-white border-2 border-pastelPurple-200 space-y-4">
+            <h3 class="font-heading font-extrabold text-lg text-pastelPurple-800">${step.stepTitle}</h3>
+            <p class="text-base text-slate-800 leading-relaxed bg-pastelPurple-50/70 p-4 rounded-xl border border-pastelPurple-100">
+              ${step.soal}
+            </p>
+
+            <!-- Pilihan Jawaban -->
+            <div class="space-y-2.5">
+              ${step.options.map((opt, optIdx) => {
+                let btnStyle = 'bg-white hover:bg-pastelPurple-50 border-slate-200 text-slate-800';
+                if (userChoice !== null) {
+                  if (optIdx === userChoice) {
+                    btnStyle = opt.correct
+                      ? 'bg-emerald-100 border-emerald-500 text-emerald-950 font-bold'
+                      : 'bg-rose-100 border-rose-500 text-rose-950 font-bold';
+                  } else if (opt.correct) {
+                    btnStyle = 'bg-emerald-50 border-emerald-400 text-emerald-900';
+                  }
+                }
+                return `
+                  <button onclick="answerSimulasi(${optIdx})"
+                    class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center justify-between gap-3 ${btnStyle}">
+                    <span class="text-sm sm:text-base">${String.fromCharCode(65 + optIdx)}. ${opt.text}</span>
+                    ${userChoice !== null && opt.correct ? '<span class="text-lg">✅</span>' : ''}
+                    ${userChoice === optIdx && !opt.correct ? '<span class="text-lg">❌</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Umpan Balik Langsung -->
+            ${userChoice !== null ? `
+              <div class="p-4 rounded-2xl ${step.options[userChoice].correct ? 'bg-emerald-50 border-2 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-2 border-amber-300 text-amber-950'}">
+                <div class="font-heading font-extrabold text-sm mb-1">
+                  ${step.options[userChoice].correct ? '🎉 Umpan Balik Positif:' : '🔎 Penjelasan & Koreksi:'}
+                </div>
+                <p class="text-sm leading-relaxed">${step.options[userChoice].feedback}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Navigasi Antar Tahap Simulasi -->
+          <div class="flex justify-between items-center mt-6">
+            <button onclick="if(appState.simStep>0){appState.simStep--; renderCurrentPage();}"
+              ${appState.simStep === 0 ? 'disabled' : ''}
+              class="px-5 py-2.5 rounded-xl bg-slate-200 disabled:opacity-40 text-slate-800 font-bold text-sm">
+              ← Tahap Sebelumnya
+            </button>
+
+            ${appState.simStep < SIMULASI_STEPS.length - 1
+              ? `<button onclick="appState.simStep++; renderCurrentPage();" class="btn-3d px-6 py-2.5 rounded-xl bg-pastelPurple-600 border-pastelPurple-800 text-white font-bold text-sm">
+                  Tahap Berikutnya →
+                </button>`
+              : `<button onclick="navigateTo('praktik')" class="btn-3d px-6 py-2.5 rounded-xl bg-emerald-600 border-emerald-800 text-white font-bold text-sm">
+                  Selesai Simulasi • Ke Praktik Mandiri →
+                </button>`
+            }
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function answerSimulasi(optIdx) {
+      if (appState.simAnswered[appState.simStep] !== null) {
+        showToast('Kamu sudah menjawab tahap ini. Klik Ulangi jika ingin mencoba dari awal.', 'info');
+        return;
+      }
+      appState.simAnswered[appState.simStep] = optIdx;
+      const isCorrect = SIMULASI_STEPS[appState.simStep].options[optIdx].correct;
+      if (isCorrect) {
+        appState.simScore += 25;
+        playSfx('correct');
+        showToast('Jawaban tepat! +25 poin 🌟', 'success');
+      } else {
+        playSfx('wrong');
+        showToast('Perhatikan umpan balik di bawah ya!', 'warning');
+      }
+      renderCurrentPage();
+    }
+
+    function resetSimulasi() {
+      playSfx('click');
+      appState.simStep = 0;
+      appState.simScore = 0;
+      appState.simAnswered = [null, null, null, null];
+      renderCurrentPage();
+    }
+
+    // =========================================================================
+    // MENU 6: PRAKTIK MANDIRI (AKTIVITAS INDIVIDU & KELOMPOK)
+    // =========================================================================
+    function renderPraktik() {
+      return `
+      <section class="page-transition space-y-6">
+        <div class="card-3d rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-pastelPurple-100 pb-4 mb-6">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-pastelPurple-100 text-pastelPurple-700 font-extrabold text-xs">Unjuk Karya Menulis</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">✍️ Praktik Mandiri & Kolaborasi</h2>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="appState.praktikTab='individu'; renderCurrentPage();"
+                class="px-4 py-2.5 rounded-2xl font-heading font-extrabold text-xs sm:text-sm transition
+                ${appState.praktikTab === 'individu' ? 'bg-pastelPurple-600 text-white shadow' : 'bg-pastelPurple-50 text-pastelPurple-800 border border-pastelPurple-200'}">
+                👤 Aktivitas Individu
+              </button>
+              <button onclick="appState.praktikTab='kelompok'; renderCurrentPage();"
+                class="px-4 py-2.5 rounded-2xl font-heading font-extrabold text-xs sm:text-sm transition
+                ${appState.praktikTab === 'kelompok' ? 'bg-skyPastel-600 text-white shadow' : 'bg-skyPastel-50 text-skyPastel-800 border border-skyPastel-200'}">
+                👥 Aktivitas Kelompok
+              </button>
+            </div>
+          </div>
+
+          ${appState.praktikTab === 'individu' ? `
+            <!-- AKTIVITAS INDIVIDU -->
+            <div class="grid lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="p-4 rounded-2xl bg-pastelPurple-50 border border-pastelPurple-200">
+                  <h3 class="font-heading font-extrabold text-pastelPurple-800">📝 Tugas Individu: Mendeskripsikan Objek di Sekitarku</h3>
+                  <p class="text-xs sm:text-sm text-slate-700 mt-1">Pilih satu objek kesukaanmu (misalnya: ruang kelasku di SMPN 2 Kalianda, taman sekolah, makanan khas Seruit, atau pantai favorit), lalu tuliskan berdasarkan struktur teks deskripsi!</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Siswa</label>
+                    <input id="ind-nama" type="text" placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-pastelPurple-500 outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Judul Teks Deskripsi</label>
+                    <input id="ind-judul" type="text" placeholder="Contoh: Taman Baca SMPN 2 Kalianda" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-pastelPurple-500 outline-none text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-pastelPurple-700 mb-1">1. Identifikasi (Nama objek, lokasi, gambaran umum)</label>
+                  <textarea id="ind-ident" rows="2" placeholder="Tuliskan pengenalan objek dan lokasinya..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-pastelPurple-500 outline-none text-sm"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-skyPastel-700 mb-1">2. Deskripsi Bagian (Rincian pancaindra & majas)</label>
+                  <textarea id="ind-bagian" rows="3" placeholder="Gambarkan warna, bentuk, suara, aroma, atau suasana yang dirasakan..." class="w-full px-3.5 py-2 rounded-xl border-2 border-skyPastel-500 outline-none text-sm"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-amber-700 mb-1">3. Simpulan / Kesan Penulis</label>
+                  <textarea id="ind-kesan" rows="2" placeholder="Tuliskan kekaguman atau pesan penutupmu..." class="w-full px-3.5 py-2 rounded-xl border-2 border-amber-400 outline-none text-sm"></textarea>
+                </div>
+
+                <button onclick="tampilkanKaryaIndividu()" class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-pastelPurple-600 to-skyPastel-500 border-pastelPurple-800 text-white font-heading font-extrabold text-base shadow">
+                  ✨ Tampilkan Hasil Karya Individu
+                </button>
+              </div>
+
+              <!-- Pratinjau Poster Karya Individu -->
+              <div class="lg:col-span-5">
+                <div id="hasil-karya-individu" class="h-full p-6 rounded-3xl bg-gradient-to-br from-pastelPurple-50 via-white to-sunYellow-100 border-2 border-dashed border-pastelPurple-300 flex flex-col justify-center items-center text-center">
+                  <div class="text-4xl mb-2">🖼️</div>
+                  <h4 class="font-heading font-extrabold text-slate-700">Kartu Karya Teks Deskripsi</h4>
+                  <p class="text-xs text-slate-500 mt-1 max-w-xs">Isi formulir di samping lalu klik <strong>"Tampilkan Hasil Karya Individu"</strong> untuk melihat poster karyamu di sini.</p>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <!-- AKTIVITAS KELOMPOK -->
+            <div class="space-y-5">
+              <div class="p-4 rounded-2xl bg-skyPastel-50 border-2 border-skyPastel-200">
+                <h3 class="font-heading font-extrabold text-skyPastel-800 text-base sm:text-lg">👥 Proyek Kelompok: Jelajah Wisata & Budaya Lampung Selatan</h3>
+                <p class="text-sm text-slate-700 mt-1">Bentuklah kelompok beranggotakan 3–4 siswa! Diskusikan satu ikon wisata atau budaya di Kabupaten Lampung Selatan (misal: <em>Menara Siger, Pantai Embe, Pulau Sebesi, Tari Tupping, atau Kain Tapis</em>).</p>
+                <div class="grid sm:grid-cols-3 gap-2.5 mt-3 text-xs">
+                  <div class="bg-white p-2.5 rounded-xl border border-skyPastel-200"><strong>Anggota 1 (Pengamat):</strong> Mencatat ciri visual & lokasi objek.</div>
+                  <div class="bg-white p-2.5 rounded-xl border border-skyPastel-200"><strong>Anggota 2 (Penulis Majas):</strong> Merangkai kalimat perincian & personifikasi.</div>
+                  <div class="bg-white p-2.5 rounded-xl border border-skyPastel-200"><strong>Anggota 3 (Penyunting):</strong> Mengecek huruf kapital & kata depan <em>di/ke/dari</em>.</div>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kelompok & Anggota</label>
+                  <input id="kel-nama" type="text" placeholder="Contoh: Kelompok Rajabasa (Alya, Bima, Citra)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Objek Wisata / Budaya Pilihan</label>
+                  <input id="kel-objek" type="text" placeholder="Contoh: Kemegahan Menara Siger Lampung" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Hasil Teks Deskripsi Kelompok (Lengkap 3 Struktur)</label>
+                <textarea id="kel-teks" rows="5" placeholder="Tuliskan hasil diskusi teks deskripsi kelompok kalian di sini..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 outline-none text-sm"></textarea>
+              </div>
+
+              <button onclick="tampilkanKaryaKelompok()" class="btn-3d px-6 py-3.5 rounded-2xl bg-skyPastel-600 border-skyPastel-800 text-white font-heading font-extrabold text-sm shadow">
+                🌟 Tampilkan Laporan Hasil Diskusi Kelompok
+              </button>
+
+              <div id="hasil-karya-kelompok" class="hidden p-6 rounded-3xl bg-gradient-to-r from-skyPastel-50 via-white to-pastelPurple-50 border-2 border-skyPastel-300 shadow-md"></div>
+            </div>
+          `}
+        </div>
+      </section>`;
+    }
+
+    function tampilkanKaryaIndividu() {
+      const nama = document.getElementById('ind-nama').value.trim() || 'Siswa Kelas VII';
+      const judul = document.getElementById('ind-judul').value.trim();
+      const ident = document.getElementById('ind-ident').value.trim();
+      const bagian = document.getElementById('ind-bagian').value.trim();
+      const kesan = document.getElementById('ind-kesan').value.trim();
+
+      if (!judul || !ident || !bagian) {
+        showToast('Lengkapi judul, identifikasi, dan deskripsi bagian terlebih dahulu ya!', 'warning');
+        return;
+      }
+      playSfx('win');
+      const box = document.getElementById('hasil-karya-individu');
+      box.className = 'p-6 rounded-3xl bg-gradient-to-br from-pastelPurple-100 via-white to-skyPastel-100 border-2 border-pastelPurple-400 shadow-lg text-left space-y-3';
+      box.innerHTML = `
+        <div class="flex items-center justify-between border-b border-pastelPurple-200 pb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-pastelPurple-600 text-white text-xs font-bold">Karya Individu</span>
+          <span class="text-xs font-bold text-slate-600">Penulis: ${escapeHtml(nama)}</span>
+        </div>
+        <h4 class="text-xl font-heading font-black text-center text-pastelPurple-900">${escapeHtml(judul)}</h4>
+        <p class="text-sm text-slate-800 leading-relaxed"><strong class="text-pastelPurple-700">[Identifikasi]</strong> ${escapeHtml(ident)}</p>
+        <p class="text-sm text-slate-800 leading-relaxed"><strong class="text-skyPastel-700">[Deskripsi Bagian]</strong> ${escapeHtml(bagian)}</p>
+        ${kesan ? `<p class="text-sm text-slate-800 leading-relaxed"><strong class="text-amber-700">[Simpulan/Kesan]</strong> ${escapeHtml(kesan)}</p>` : ''}
+        <div class="pt-2 text-center">
+          <span class="inline-block px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-xs">✅ Siap dipresentasikan di depan Ibu Nurondiyah!</span>
+        </div>
+      `;
+      showToast('Karya individumu berhasil ditampilkan! 🎉', 'success');
+    }
+
+    function tampilkanKaryaKelompok() {
+      const kel = document.getElementById('kel-nama').value.trim() || 'Kelompok Kelas VII';
+      const objek = document.getElementById('kel-objek').value.trim();
+      const teks = document.getElementById('kel-teks').value.trim();
+      if (!objek || !teks) {
+        showToast('Isi nama objek dan hasil teks diskusi kelompok terlebih dahulu!', 'warning');
+        return;
+      }
+      playSfx('win');
+      const box = document.getElementById('hasil-karya-kelompok');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-skyPastel-200 pb-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-skyPastel-600 text-white font-bold text-xs">Hasil Diskusi Kelompok</span>
+          <span class="text-xs font-extrabold text-slate-700">${escapeHtml(kel)}</span>
+        </div>
+        <h4 class="text-lg font-heading font-black text-slate-800 mb-2">${escapeHtml(objek)}</h4>
+        <p class="text-sm text-slate-800 whitespace-pre-line leading-relaxed bg-white/80 p-4 rounded-2xl border border-skyPastel-100">${escapeHtml(teks)}</p>
+      `;
+      showToast('Hasil karya kelompok berhasil ditampilkan!', 'success');
+    }
+
+    // =========================================================================
+    // MENU 7: GAME EDUKASI (5 PERMAINAN INTERAKTIF + SKOR + BINTANG PRESTASI)
+    // =========================================================================
+    function renderGameHub() {
+      const totalStars = Object.values(appState.stars).filter(Boolean).length;
+      const gamesList = [
+        { id: 'g1', num: 'Game 1', title: 'Tebak Jawaban', desc: 'Tebak majas & citraan pancaindra dari kutipan deskripsi.', icon: '🎯', color: 'from-pastelPurple-500 to-pastelPurple-700', star: appState.stars.g1, score: appState.scores.g1 },
+        { id: 'g2', num: 'Game 2', title: 'Mencocokkan Pasangan', desc: 'Pasangkan kata umum dengan kalimat perinciannya.', icon: '🧩', color: 'from-skyPastel-500 to-skyPastel-700', star: appState.stars.g2, score: appState.scores.g2 },
+        { id: 'g3', num: 'Game 3', title: 'Susun Kata', desc: 'Susun kata-kata acak menjadi kalimat deskripsi yang indah.', icon: '🔤', color: 'from-amber-400 to-amber-600', star: appState.stars.g3, score: appState.scores.g3 },
+        { id: 'g4', num: 'Game 4', title: 'Kuis Cepat 45 Detik', desc: 'Uji kecepatanmu menjawab soal ejaan & ciri deskripsi!', icon: '⚡', color: 'from-emerald-500 to-emerald-700', star: appState.stars.g4, score: appState.scores.g4 },
+        { id: 'g5', num: 'Game 5', title: 'Tantangan Bintang Emas', desc: 'Tantangan 3 level analisis teks untuk meraih Bintang Emas!', icon: '👑', color: 'from-rose-500 to-purple-700', star: appState.stars.g5, score: appState.scores.g5 }
+      ];
+
+      return `
+      <section class="page-transition space-y-6">
+        <!-- Header & Papan Bintang Prestasi -->
+        <div class="card-3d rounded-3xl p-6 bg-gradient-to-r from-pastelPurple-600 via-skyPastel-600 to-pastelPurple-700 text-white">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">Arena Bermain Sambil Belajar</span>
+              <h2 class="text-2xl sm:text-3xl font-black mt-1">🎮 5 Game Edukasi Teks Deskripsi</h2>
+              <p class="text-sm text-pastelPurple-100 mt-1">Mainkan kelima permainan di bawah ini dan kumpulkan 5 Bintang Prestasi!</p>
+            </div>
+            <div class="bg-white/15 backdrop-blur px-5 py-3 rounded-2xl border border-white/30 text-center">
+              <div class="text-xs font-bold uppercase tracking-wider text-sunYellow-200">Koleksi Bintangmu</div>
+              <div class="text-2xl sm:text-3xl font-black mt-0.5">
+                ${[1,2,3,4,5].map(i => i <= totalStars ? '⭐' : '☆').join(' ')}
+              </div>
+              <div class="text-xs font-bold mt-1">${totalStars} dari 5 Bintang Terkumpul</div>
+            </div>
+          </div>
+        </div>
+
+        ${appState.activeGame === 'menu' ? `
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${gamesList.map(g => `
+              <div class="card-3d rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-pastelPurple-100 text-pastelPurple-800 font-extrabold text-xs">${g.num}</span>
+                    <span class="text-xl" title="${g.star ? 'Bintang Diraih!' : 'Belum diraih'}">${g.star ? '⭐ Diraih' : '☆ Belum'}</span>
+                  </div>
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${g.color} text-white flex items-center justify-center text-3xl shadow-md mb-3">
+                    ${g.icon}
+                  </div>
+                  <h3 class="font-heading font-extrabold text-lg text-slate-800">${g.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${g.desc}</p>
+                </div>
+                <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-slate-500">Skor Terbaik: <strong class="text-pastelPurple-700">${g.score}</strong></span>
+                  <button onclick="startMiniGame('${g.id}')" class="btn-3d px-4 py-2 rounded-xl bg-pastelPurple-600 border-pastelPurple-800 text-white font-bold text-xs sm:text-sm">
+                    Mainkan ▶
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="card-3d rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b-2 border-pastelPurple-100 pb-4 mb-6">
+              <button onclick="exitMiniGame()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">
+                ← Kembali ke Daftar Game
+              </button>
+              <span class="font-heading font-extrabold text-pastelPurple-700 text-sm">Arena Permainan Aktif</span>
+            </div>
+            <div id="mini-game-stage"></div>
+          </div>
+        `}
+      </section>`;
+    }
+
+    let gameTimerInterval = null;
+    function exitMiniGame() {
+      clearInterval(gameTimerInterval);
+      appState.activeGame = 'menu';
+      renderCurrentPage();
+    }
+
+    function startMiniGame(gameId) {
+      playSfx('click');
+      clearInterval(gameTimerInterval);
+      appState.activeGame = gameId;
+      renderCurrentPage();
+      if (gameId === 'g1') initGame1Tebak();
+      if (gameId === 'g2') initGame2Cocok();
+      if (gameId === 'g3') initGame3Susun();
+      if (gameId === 'g4') initGame4KuisCepat();
+      if (gameId === 'g5') initGame5Bintang();
+    }
+
+    // --- GAME 1: TEBAK JAWABAN ---
+    const G1_QUESTIONS = [
+      { q: '"Nyiur kelapa melambai-lambai menyambut kedatangan kami." Ini termasuk...', opts: ['Majas Personifikasi', 'Citraan Pengecapan', 'Identifikasi'], ans: 0 },
+      { q: '"Aroma ikan bakar seruit tercium gurih dari kejauhan." Melibatkan indra...', opts: ['Pendengaran', 'Penciuman', 'Perabaan'], ans: 1 },
+      { q: '"Pantai Pasir Putih terletak di Lampung Selatan." Bagian struktur...', opts: ['Simpulan', 'Deskripsi Bagian', 'Identifikasi'], ans: 2 },
+      { q: '"Air laut berkilau bagai permata biru di bawah mentari." Melibatkan indra...', opts: ['Penglihatan', 'Penciuman', 'Pendengaran'], ans: 0 },
+      { q: '"Sungguh memesona keindahan alam bumi Lampung ini!" Bagian struktur...', opts: ['Identifikasi', 'Simpulan / Kesan', 'Deskripsi Bagian'], ans: 1 }
+    ];
+    let g1Idx = 0, g1Score = 0;
+
+    function initGame1Tebak() {
+      g1Idx = 0; g1Score = 0;
+      renderG1();
+    }
+    function renderG1() {
+      const stage = document.getElementById('mini-game-stage');
+      if (!stage) return;
+      if (g1Idx >= G1_QUESTIONS.length) {
+        const win = g1Score >= 60;
+        if (win) appState.stars.g1 = true;
+        if (g1Score > appState.scores.g1) appState.scores.g1 = g1Score;
+        updateStarCounter();
+        playSfx('win');
+        stage.innerHTML = `
+          <div class="text-center space-y-4 py-6">
+            <div class="text-5xl">${win ? '⭐🎉' : '💪'}</div>
+            <h3 class="text-2xl font-black text-slate-800">Permainan Selesai!</h3>
+            <p class="text-lg font-bold text-pastelPurple-700">Skor Akhir Kamu: ${g1Score} / 100</p>
+            <p class="text-sm text-slate-600">${win ? 'Hebat! Kamu meraih Bintang Prestasi Game 1!' : 'Raih minimal skor 60 untuk mendapatkan Bintang Prestasi.'}</p>
+            <button onclick="initGame1Tebak()" class="btn-3d px-6 py-3 rounded-2xl bg-pastelPurple-600 border-pastelPurple-800 text-white font-bold">Main Lagi 🔄</button>
+          </div>`;
+        return;
+      }
+      const item = G1_QUESTIONS[g1Idx];
+      stage.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="flex justify-between items-center bg-pastelPurple-50 p-3 rounded-2xl border border-pastelPurple-200 text-xs sm:text-sm font-bold">
+            <span>🎯 Petunjuk: Pilih jawaban yang paling tepat!</span>
+            <span>Soal ${g1Idx + 1}/5 • Skor: ${g1Score}</span>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border-2 border-pastelPurple-200 text-center font-bold text-lg text-slate-800">
+            ${item.q}
+          </div>
+          <div class="grid gap-3">
+            ${item.opts.map((o, i) => `
+              <button onclick="answerG1(${i})" class="p-4 rounded-2xl bg-skyPastel-50 hover:bg-skyPastel-100 border-2 border-skyPastel-300 font-bold text-slate-800 transition">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+    function answerG1(choice) {
+      if (choice === G1_QUESTIONS[g1Idx].ans) {
+        g1Score += 20;
+        playSfx('correct');
+        showToast('Benar! +20 poin', 'success');
+      } else {
+        playSfx('wrong');
+        showToast('Kurang tepat, lanjut soal berikutnya!', 'error');
+      }
+      g1Idx++;
+      renderG1();
+    }
+
+    // --- GAME 2: MENCOCOKKAN PASANGAN ---
+    const G2_PAIRS = [
+      { id: 1, left: 'Kata Umum: Ramah', right: 'Perincian: Warga selalu tersenyum dan menyapa tamu.' },
+      { id: 2, left: 'Kata Umum: Jernih', right: 'Perincian: Terumbu karang tampak jelas di dasar laut.' },
+      { id: 3, left: 'Kata Umum: Megah', right: 'Perincian: Mahkota emas Menara Siger menjulang tinggi.' },
+      { id: 4, left: 'Kata Umum: Sejuk', right: 'Perincian: Angin pegunungan berembus lembut menyentuh kulit.' }
+    ];
+    let g2SelectedLeft = null, g2Matched = [], g2Score = 0;
+
+    function initGame2Cocok() {
+      g2SelectedLeft = null; g2Matched = []; g2Score = 0;
+      renderG2();
+    }
+    function renderG2() {
+      const stage = document.getElementById('mini-game-stage');
+      if (!stage) return;
+      if (g2Matched.length === G2_PAIRS.length) {
+        appState.stars.g2 = true;
+        appState.scores.g2 = 100;
+        updateStarCounter();
+        playSfx('win');
+        stage.innerHTML = `
+          <div class="text-center space-y-4 py-6">
+            <div class="text-5xl">🧩⭐</div>
+            <h3 class="text-2xl font-black text-slate-800">Semua Pasangan Cocok!</h3>
+            <p class="text-lg font-bold text-skyPastel-700">Skor Sempurna: 100 • Bintang Game 2 Diraih!</p>
+            <button onclick="initGame2Cocok()" class="btn-3d px-6 py-3 rounded-2xl bg-skyPastel-600 border-skyPastel-800 text-white font-bold">Main Lagi 🔄</button>
+          </div>`;
+        return;
+      }
+      const rightShuffled = [G2_PAIRS[2], G2_PAIRS[0], G2_PAIRS[3], G2_PAIRS[1]];
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-skyPastel-50 p-3 rounded-2xl border border-skyPastel-200 text-xs sm:text-sm font-bold flex justify-between">
+            <span>🧩 Petunjuk: Klik Kata Umum (kiri), lalu klik Kalimat Perinciannya (kanan).</span>
+            <span>Cocok: ${g2Matched.length}/4</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2.5">
+              ${G2_PAIRS.map(p => {
+                const done = g2Matched.includes(p.id);
+                const sel = g2SelectedLeft === p.id;
+                return `<button onclick="selectG2Left(${p.id})" ${done ? 'disabled' : ''}
+                  class="w-full p-4 rounded-2xl border-2 text-left font-bold text-sm transition
+                  ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-70' : sel ? 'bg-pastelPurple-600 text-white border-pastelPurple-800' : 'bg-white border-slate-200 hover:border-pastelPurple-400'}">
+                  ${p.left} ${done ? '✅' : ''}
+                </button>`;
+              }).join('')}
+            </div>
+            <div class="space-y-2.5">
+              ${rightShuffled.map(p => {
+                const done = g2Matched.includes(p.id);
+                return `<button onclick="selectG2Right(${p.id})" ${done ? 'disabled' : ''}
+                  class="w-full p-4 rounded-2xl border-2 text-left font-medium text-sm transition
+                  ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-70' : 'bg-sunYellow-100/70 hover:bg-sunYellow-200 border-sunYellow-400 text-slate-800'}">
+                  ${p.right} ${done ? '✅' : ''}
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+    function selectG2Left(id) {
+      playSfx('click');
+      g2SelectedLeft = id;
+      renderG2();
+    }
+    function selectG2Right(id) {
+      if (!g2SelectedLeft) {
+        showToast('Klik dulu kartu di kolom kiri ya!', 'warning');
+        return;
+      }
+      if (g2SelectedLeft === id) {
+        g2Matched.push(id);
+        g2SelectedLeft = null;
+        playSfx('correct');
+        showToast('Pasangan cocok! Hebat!', 'success');
+      } else {
+        g2SelectedLeft = null;
+        playSfx('wrong');
+        showToast('Pasangan belum cocok, coba lagi!', 'error');
+      }
+      renderG2();
+    }
+
+    // --- GAME 3: SUSUN KATA ---
+    const G3_LEVELS = [
+      { words: ['Pantai', 'Minangrua', 'memiliki', 'air', 'laut', 'biru', 'toska'], target: 'Pantai Minangrua memiliki air laut biru toska' },
+      { words: ['Ombak', 'kecil', 'berkejar-kejaran', 'menyapa', 'bibir', 'pantai'], target: 'Ombak kecil berkejar-kejaran menyapa bibir pantai' }
+    ];
+    let g3Idx = 0, g3Picked = [], g3Score = 0;
+
+    function initGame3Susun() {
+      g3Idx = 0; g3Picked = []; g3Score = 0;
+      renderG3();
+    }
+    function renderG3() {
+      const stage = document.getElementById('mini-game-stage');
+      if (!stage) return;
+      if (g3Idx >= G3_LEVELS.length) {
+        appState.stars.g3 = true;
+        appState.scores.g3 = 100;
+        updateStarCounter();
+        playSfx('win');
+        stage.innerHTML = `
+          <div class="text-center space-y-4 py-6">
+            <div class="text-5xl">🔤⭐</div>
+            <h3 class="text-2xl font-black text-slate-800">Kalimat Tersusun Sempurna!</h3>
+            <p class="text-lg font-bold text-amber-700">Skor: 100 • Bintang Game 3 Diraih!</p>
+            <button onclick="initGame3Susun()" class="btn-3d px-6 py-3 rounded-2xl bg-amber-500 border-amber-700 text-white font-bold">Main Lagi 🔄</button>
+          </div>`;
+        return;
+      }
+      const lvl = G3_LEVELS[g3Idx];
+      const shuffled = [...lvl.words].sort();
+      stage.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 text-xs sm:text-sm font-bold flex justify-between">
+            <span>🔤 Petunjuk: Klik kata-kata acak agar membentuk kalimat padu!</span>
+            <span>Level ${g3Idx + 1}/2</span>
+          </div>
+          <div class="min-h-[64px] p-4 rounded-2xl bg-pastelPurple-50 border-2 border-dashed border-pastelPurple-400 flex flex-wrap gap-2 items-center">
+            ${g3Picked.length === 0 ? '<span class="text-xs text-slate-400">Klik kata di bawah untuk menyusun kalimat...</span>' : ''}
+            ${g3Picked.map((w, i) => `
+              <button onclick="removeG3Word(${i})" class="px-3 py-1.5 rounded-xl bg-pastelPurple-600 text-white font-bold text-sm shadow">${w} ×</button>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap gap-2 justify-center">
+            ${shuffled.map(w => {
+              const used = g3Picked.includes(w);
+              return `<button onclick="pickG3Word('${w}')" ${used ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl border-2 font-bold text-sm transition
+                ${used ? 'bg-slate-100 text-slate-300 border-slate-200' : 'bg-white hover:bg-skyPastel-50 border-skyPastel-300 text-slate-800 shadow-sm'}">
+                ${w}
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="g3Picked=[]; renderG3();" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">Reset Susunan</button>
+            <button onclick="checkG3Sentence()" class="btn-3d px-6 py-2.5 rounded-xl bg-emerald-600 border-emerald-800 text-white font-bold text-sm">Periksa Kalimat ✓</button>
+          </div>
+        </div>`;
+    }
+    function pickG3Word(w) { playSfx('click'); g3Picked.push(w); renderG3(); }
+    function removeG3Word(i) { playSfx('click'); g3Picked.splice(i, 1); renderG3(); }
+    function checkG3Sentence() {
+      const sentence = g3Picked.join(' ');
+      if (sentence === G3_LEVELS[g3Idx].target) {
+        playSfx('correct');
+        showToast('Susunan kalimat tepat sekali!', 'success');
+        g3Idx++; g3Picked = [];
+        renderG3();
+      } else {
+        playSfx('wrong');
+        showToast('Urutan kata belum tepat, coba susun kembali!', 'error');
+      }
+    }
+
+    // --- GAME 4: KUIS CEPAT 45 DETIK ---
+    const G4_BANK = [
+      { q: 'Penulisan yang benar adalah...', opts: ['di Kalianda', 'dikalianda'], ans: 0 },
+      { q: 'Struktur pembuka teks deskripsi disebut...', opts: ['Komplikasi', 'Identifikasi'], ans: 1 },
+      { q: 'Penulisan imbuhan kata kerja yang benar...', opts: ['di baca', 'dibaca'], ans: 1 },
+      { q: '"Angin berbisik lembut" adalah majas...', opts: ['Personifikasi', 'Hiperbola'], ans: 0 },
+      { q: 'Huruf kapital nama geografis yang benar...', opts: ['Gunung Rajabasa', 'gunung rajabasa'], ans: 0 }
+    ];
+    let g4Time = 45, g4Idx = 0, g4Score = 0;
+
+    function initGame4KuisCepat() {
+      g4Time = 45; g4Idx = 0; g4Score = 0;
+      renderG4();
+      gameTimerInterval = setInterval(() => {
+        g4Time--;
+        const tEl = document.getElementById('g4-timer');
+        if (tEl) tEl.textContent = g4Time + ' detik';
+        if (g4Time <= 0) {
+          clearInterval(gameTimerInterval);
+          finishG4();
+        }
+      }, 1000);
+    }
+    function renderG4() {
+      const stage = document.getElementById('mini-game-stage');
+      if (!stage) return;
+      if (g4Idx >= G4_BANK.length) {
+        clearInterval(gameTimerInterval);
+        finishG4();
+        return;
+      }
+      const item = G4_BANK[g4Idx];
+      stage.innerHTML = `
+        <div class="max-w-lg mx-auto space-y-4">
+          <div class="flex justify-between items-center bg-emerald-50 p-3 rounded-2xl border border-emerald-200 font-bold text-sm">
+            <span>⚡ Sisa Waktu: <strong id="g4-timer" class="text-rose-600">${g4Time} detik</strong></span>
+            <span>Skor: ${g4Score}</span>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border-2 border-emerald-300 text-center font-extrabold text-lg">
+            ${item.q}
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            ${item.opts.map((o, i) => `
+              <button onclick="answerG4(${i})" class="p-4 rounded-2xl bg-pastelPurple-50 hover:bg-pastelPurple-100 border-2 border-pastelPurple-300 font-extrabold text-base">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+    function answerG4(i) {
+      if (i === G4_BANK[g4Idx].ans) {
+        g4Score += 20;
+        playSfx('correct');
+      } else {
+        playSfx('wrong');
+      }
+      g4Idx++;
+      renderG4();
+    }
+    function finishG4() {
+      const stage = document.getElementById('mini-game-stage');
+      if (!stage) return;
+      const win = g4Score >= 60;
+      if (win) appState.stars.g4 = true;
+      if (g4Score > appState.scores.g4) appState.scores.g4 = g4Score;
+      updateStarCounter();
+      playSfx('win');
+      stage.innerHTML = `
+        <div class="text-center space-y-4 py-6">
+          <div class="text-5xl">⚡⭐</div>
+          <h3 class="text-2xl font-black text-slate-800">Waktu Habis / Kuis Selesai!</h3>
+          <p class="text-lg font-bold text-emerald-700">Skor Kuis Cepat: ${g4Score} / 100</p>
+          <button onclick="startMiniGame('g4')" class="btn-3d px-6 py-3 rounded-2xl bg-emerald-600 border-emerald-800 text-white font-bold">Main Lagi 🔄</button>
+        </div>`;
+    }
+
+    // --- GAME 5: TANTANGAN BINTANG EMAS ---
+    const G5_STAGES = [
+      { level: 'Level 1: Pemburu Citraan', q: 'Kalimat manakah yang paling tepat menggambarkan rasa makanan khas Lampung Seruit?', opts: ['Seruit adalah makanan khas.', 'Perpaduan sambal terasi pedas segar, tempoyak asam manis, dan ikan bakar gurih langsung memanjakan lidah.'], ans: 1 },
+      { level: 'Level 2: Ahli Penyunting EYD', q: 'Pilih perbaikan kalimat yang 100% bebas dari kesalahan ejaan:', opts: ['Siswa kelas VII mengunjungi museum Lampung di Bandar Lampung.', 'Siswa kelas VII mengunjungi Museum Lampung di Bandar Lampung.'], ans: 1 },
+      { level: 'Level 3: Master Struktur Teks', q: 'Jika kamu ingin menutup teks deskripsi tentang keindahan Kalianda, kalimat manakah yang paling sesuai?', opts: ['Keindahan alam Kalianda sungguh anugerah luar biasa yang wajib kita jaga kelestariannya.', 'Kalianda merupakan ibu kota Kabupaten Lampung Selatan.'], ans: 0 }
+    ];
+    let g5Lvl = 0;
+    function initGame5Bintang() { g5Lvl = 0; renderG5(); }
+    function renderG5() {
+      const stage = document.getElementById('mini-game-stage');
+      if (!stage) return;
+      if (g5Lvl >= G5_STAGES.length) {
+        appState.stars.g5 = true;
+        appState.scores.g5 = 100;
+        updateStarCounter();
+        playSfx('win');
+        stage.innerHTML = `
+          <div class="text-center space-y-4 py-6">
+            <div class="text-6xl">👑⭐</div>
+            <h3 class="text-2xl font-black text-pastelPurple-800">SELAMAT! BINTANG EMAS DIRAIH!</h3>
+            <p class="text-sm sm:text-base text-slate-700 max-w-md mx-auto">Kamu berhasil menaklukkan seluruh tantangan analisis Teks Deskripsi SMP Negeri 2 Kalianda dengan skor 100!</p>
+            <button onclick="initGame5Bintang()" class="btn-3d px-6 py-3 rounded-2xl bg-pastelPurple-600 border-pastelPurple-800 text-white font-bold">Ulangi Tantangan 🔄</button>
+          </div>`;
+        return;
+      }
+      const st = G5_STAGES[g5Lvl];
+      stage.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="bg-rose-50 p-3 rounded-2xl border border-rose-200 font-extrabold text-rose-800 text-xs sm:text-sm flex justify-between">
+            <span>👑 ${st.level}</span>
+            <span>Tahap ${g5Lvl + 1} dari 3</span>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border-2 border-pastelPurple-200 font-bold text-base text-slate-800">
+            ${st.q}
+          </div>
+          <div class="space-y-3">
+            ${st.opts.map((o, i) => `
+              <button onclick="answerG5(${i})" class="w-full p-4 rounded-2xl bg-pastelPurple-50 hover:bg-pastelPurple-100 border-2 border-pastelPurple-300 text-left font-bold text-sm text-slate-800">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+    function answerG5(i) {
+      if (i === G5_STAGES[g5Lvl].ans) {
+        playSfx('correct');
+        showToast('Lolos ke level berikutnya! 🌟', 'success');
+        g5Lvl++;
+        renderG5();
+      } else {
+        playSfx('wrong');
+        showToast('Belum tepat! Cermati kaidah teks deskripsi dan coba lagi.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // MENU 8: LKPD DIGITAL (SIAP PERIKSA OTOMATIS & CETAK PDF)
+    // =========================================================================
+    function renderLKPD() {
+      return `
+      <section class="page-transition space-y-6">
+        <div class="card-3d print-only-area rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Kop LKPD -->
+          <div class="border-b-2 border-pastelPurple-200 pb-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs">Lembar Kerja Peserta Didik (LKPD)</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">📝 LKPD Digital: Menelaah Teks Deskripsi</h2>
+              <p class="text-xs sm:text-sm text-slate-600">SMP Negeri 2 Kalianda • Mata Pelajaran Bahasa Indonesia Kelas VII • Guru: Ibu Nurondiyah</p>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button onclick="window.print()" class="btn-3d px-4 py-2.5 rounded-2xl bg-skyPastel-600 border-skyPastel-800 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>🖨️</span> Cetak / Simpan PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- A. Identitas Siswa -->
+          <div class="p-4 rounded-2xl bg-pastelPurple-50 border-2 border-pastelPurple-200">
+            <h3 class="font-heading font-extrabold text-pastelPurple-800 text-sm mb-3">A. Identitas Peserta Didik</h3>
+            <div class="grid sm:grid-cols-4 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+                <input id="lkpd-nama" type="text" placeholder="Ketik nama lengkapmu..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+                <select id="lkpd-kelas" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="VII A">VII A</option>
+                  <option value="VII B">VII B</option>
+                  <option value="VII C">VII C</option>
+                  <option value="VII D">VII D</option>
+                  <option value="VII E">VII E</option>
+                  <option value="VII F">VII F</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">No. Absen</label>
+                <input id="lkpd-absen" type="number" min="1" max="45" placeholder="01" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- B. Petunjuk Pengerjaan -->
+          <div class="p-3.5 rounded-2xl bg-sunYellow-100 border border-sunYellow-300 text-xs sm:text-sm text-slate-800">
+            <strong>📌 Petunjuk Pengerjaan:</strong> Amati gambar dan bacaan teks deskripsi berikut dengan saksama, kemudian kerjakan Kegiatan 1 sampai Kegiatan 4. Setelah selesai, klik tombol <strong>"Periksa Jawaban LKPD"</strong> dan simpan/cetak hasilnya!
+          </div>
+
+          <!-- C. Kegiatan 1: Pengamatan Teks & Gambar -->
+          <div class="space-y-3">
+            <h3 class="font-heading font-extrabold text-lg text-slate-800">Kegiatan 1: Pengamatan Objek & Teks Bacaan</h3>
+            <div class="grid md:grid-cols-12 gap-4 items-center bg-white p-4 rounded-2xl border-2 border-skyPastel-200">
+              <div class="md:col-span-5">
+                ${getKaliandaSceneSVG()}
+              </div>
+              <div class="md:col-span-7 space-y-2 text-sm text-slate-800 leading-relaxed">
+                <h4 class="font-heading font-extrabold text-base text-skyPastel-800">Kemegahan Menara Siger di Pintu Gerbang Sumatra</h4>
+                <p><strong>(Paragraf 1)</strong> Menara Siger adalah ikon kebanggaan Provinsi Lampung yang berdiri megah di atas bukit Kecamatan Bakauheni, Kabupaten Lampung Selatan. Lokasinya sangat strategis karena menghadap langsung ke Pelabuhan Bakauheni dan Selat Sunda.</p>
+                <p><strong>(Paragraf 2)</strong> Bangunan ini berbentuk mahkota adat pengantin wanita Lampung berwarna kuning keemasan yang berkilau diterpa sinar matahari. Sembilan lekuk mahkotanya melambangkan sembilan bahasa utama di Lampung. Dari pelataran menara, hembusan angin laut terasa segar menyapa wajah disertai pemandangan kapal-kapal feri yang berlayar tenang.</p>
+                <p><strong>(Paragraf 3)</strong> Menara Siger bukan sekadar monumen wisata, melainkan simbol kehormatan budaya Lampung yang selalu membanggakan setiap pengunjung.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- D. Kegiatan 2: Analisis Struktur & Kebahasaan (Penilaian Otomatis) -->
+          <div class="space-y-4">
+            <h3 class="font-heading font-extrabold text-lg text-slate-800">Kegiatan 2: Analisis Struktur & Kaidah Kebahasaan</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                <label class="block text-xs font-extrabold text-pastelPurple-700 mb-1.5">1. Paragraf 1 pada teks di atas termasuk struktur bagian...</label>
+                <select id="lkpd-q1" class="w-full p-2.5 rounded-xl border-2 border-slate-200 text-sm">
+                  <option value="">-- Pilih Jawaban --</option>
+                  <option value="identifikasi">Identifikasi (Gambaran Umum)</option>
+                  <option value="bagian">Deskripsi Bagian</option>
+                  <option value="simpulan">Simpulan / Kesan</option>
+                </select>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                <label class="block text-xs font-extrabold text-pastelPurple-700 mb-1.5">2. Paragraf 2 pada teks di atas termasuk struktur bagian...</label>
+                <select id="lkpd-q2" class="w-full p-2.5 rounded-xl border-2 border-slate-200 text-sm">
+                  <option value="">-- Pilih Jawaban --</option>
+                  <option value="identifikasi">Identifikasi (Gambaran Umum)</option>
+                  <option value="bagian">Deskripsi Bagian</option>
+                  <option value="simpulan">Simpulan / Kesan</option>
+                </select>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                <label class="block text-xs font-extrabold text-skyPastel-700 mb-1.5">3. Frasa "berwarna kuning keemasan yang berkilau" melibatkan citraan...</label>
+                <select id="lkpd-q3" class="w-full p-2.5 rounded-xl border-2 border-slate-200 text-sm">
+                  <option value="">-- Pilih Jawaban --</option>
+                  <option value="penglihatan">Indra Penglihatan</option>
+                  <option value="pendengaran">Indra Pendengaran</option>
+                  <option value="pengecapan">Indra Pengecapan</option>
+                </select>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                <label class="block text-xs font-extrabold text-skyPastel-700 mb-1.5">4. Frasa "hembusan angin laut terasa segar menyapa wajah" mengandung majas...</label>
+                <select id="lkpd-q4" class="w-full p-2.5 rounded-xl border-2 border-slate-200 text-sm">
+                  <option value="">-- Pilih Jawaban --</option>
+                  <option value="personifikasi">Majas Personifikasi</option>
+                  <option value="hiperbola">Majas Hiperbola</option>
+                  <option value="ironi">Majas Ironi</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- E. Kegiatan 3: Pertanyaan Pemahaman -->
+          <div class="space-y-3">
+            <h3 class="font-heading font-extrabold text-lg text-slate-800">Kegiatan 3: Pertanyaan Pemahaman Teks</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">1. Di manakah letak Menara Siger dan apa makna sembilan lekuk mahkotanya?</label>
+                <textarea id="lkpd-u1" rows="2" placeholder="Tuliskan jawabanmu berdasarkan bacaan..." class="w-full p-3 rounded-xl border-2 border-slate-200 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">2. Tuliskan 2 contoh penulisan kata depan "di" atau "dari" yang tertulis terpisah pada teks bacaan di atas!</label>
+                <textarea id="lkpd-u2" rows="2" placeholder="Contoh: di atas bukit, ..." class="w-full p-3 rounded-xl border-2 border-slate-200 text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- F. Kegiatan 4: Tugas Kreatif -->
+          <div class="space-y-2">
+            <h3 class="font-heading font-extrabold text-lg text-slate-800">Kegiatan 4: Tugas Kreatif Singkat</h3>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700">Tuliskan 1 paragraf deskripsi (minimal 3 kalimat) tentang suasana pagi hari di SMP Negeri 2 Kalianda menggunakan minimal 1 majas personifikasi!</label>
+            <textarea id="lkpd-kreatif" rows="3" placeholder="Tuliskan paragraf kreatifmu di sini..." class="w-full p-3 rounded-xl border-2 border-pastelPurple-200 text-sm"></textarea>
+          </div>
+
+          <!-- Tombol Periksa & Hasil LKPD -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-pastelPurple-100 no-print">
+            <button onclick="periksaLKPD()" class="btn-3d px-6 py-3.5 rounded-2xl bg-emerald-600 border-emerald-800 text-white font-heading font-extrabold text-sm sm:text-base shadow">
+              ✅ Periksa Jawaban LKPD
+            </button>
+            <button onclick="window.print()" class="btn-3d px-6 py-3.5 rounded-2xl bg-pastelPurple-600 border-pastelPurple-800 text-white font-heading font-extrabold text-sm sm:text-base shadow">
+              🖨️ Cetak / Simpan Hasil (PDF)
+            </button>
+          </div>
+
+          <div id="lkpd-feedback-box" class="hidden p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-2"></div>
+        </div>
+      </section>`;
+    }
+
+    function periksaLKPD() {
+      const nama = document.getElementById('lkpd-nama').value.trim();
+      const kelas = document.getElementById('lkpd-kelas').value;
+      if (!nama) {
+        showToast('Isi Nama Lengkap Siswa pada bagian Identitas terlebih dahulu ya!', 'warning');
+        return;
+      }
+      const q1 = document.getElementById('lkpd-q1').value;
+      const q2 = document.getElementById('lkpd-q2').value;
+      const q3 = document.getElementById('lkpd-q3').value;
+      const q4 = document.getElementById('lkpd-q4').value;
+
+      let benar = 0;
+      if (q1 === 'identifikasi') benar++;
+      if (q2 === 'bagian') benar++;
+      if (q3 === 'penglihatan') benar++;
+      if (q4 === 'personifikasi') benar++;
+
+      const skorAnalisis = benar * 25;
+      const u1 = document.getElementById('lkpd-u1').value.trim();
+      const u2 = document.getElementById('lkpd-u2').value.trim();
+      const kreatif = document.getElementById('lkpd-kreatif').value.trim();
+
+      playSfx('win');
+      const box = document.getElementById('lkpd-feedback-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <h4 class="font-heading font-extrabold text-lg text-emerald-900">📊 Rekap Pemeriksaan LKPD Digital</h4>
+        <p class="text-sm text-slate-800">Nama Siswa: <strong>${escapeHtml(nama)}</strong> (${kelas})</p>
+        <p class="text-sm text-slate-800">Skor Analisis Struktur & Kebahasaan (Kegiatan 2): <strong class="text-emerald-700 text-base">${skorAnalisis} / 100</strong> (${benar} dari 4 jawaban tepat).</p>
+        <p class="text-xs text-slate-700">Status Isian Pemahaman & Tugas Kreatif: ${u1 && u2 && kreatif ? '✅ Semua kolom uraian telah diisi lengkap.' : '⚠️ Masih ada kolom uraian/tugas kreatif yang kosong, silakan lengkapi sebelum mencetak.'}</p>
+        <p class="text-xs font-bold text-pastelPurple-800 pt-1">Kunci Kegiatan 2: (1) Identifikasi, (2) Deskripsi Bagian, (3) Indra Penglihatan, (4) Majas Personifikasi.</p>
+      `;
+      showToast(`LKPD diperiksa! Skor analisis: ${skorAnalisis}/100`, 'success');
+    }
+
+    // =========================================================================
+    // MENU 9: EVALUASI AKHIR (10 PG + 5 BENAR/SALAH + 5 URAIAN + PEMBAHASAN)
+    // =========================================================================
+    function renderEvaluasi() {
+      return `
+      <section class="page-transition space-y-6">
+        <div class="card-3d rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="border-b-2 border-pastelPurple-100 pb-4">
+            <span class="px-3 py-1 rounded-full bg-pastelPurple-100 text-pastelPurple-700 font-extrabold text-xs">Penilaian Sumatif Akhir</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">🏆 Evaluasi Pembelajaran Teks Deskripsi</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Terdiri atas 10 soal Pilihan Ganda, 5 soal Benar/Salah, dan 5 soal Uraian.</p>
+          </div>
+
+          <!-- Identitas Peserta Evaluasi -->
+          <div class="grid sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-skyPastel-50 border border-skyPastel-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Peserta Didik</label>
+              <input id="eval-nama" type="text" placeholder="Masukkan namamu..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+              <input id="eval-kelas" type="text" placeholder="Contoh: VII A" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+          </div>
+
+          <!-- BAGIAN A: 10 PILIHAN GANDA -->
+          <div class="space-y-4">
+            <h3 class="font-heading font-extrabold text-lg text-pastelPurple-800 bg-pastelPurple-50 px-4 py-2.5 rounded-2xl">
+              Bagian A. Pilihan Ganda (10 Soal)
+            </h3>
+            ${EVAL_PG.map((item, idx) => `
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+                <p class="font-bold text-sm sm:text-base text-slate-800 whitespace-pre-line">${item.q}</p>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  ${item.opts.map((opt, oIdx) => {
+                    const checked = appState.evalAnswersPG[idx] === oIdx;
+                    let highlight = 'border-slate-200 hover:bg-pastelPurple-50';
+                    if (appState.evalSubmitted) {
+                      if (oIdx === item.ans) highlight = 'bg-emerald-100 border-emerald-500 font-bold text-emerald-950';
+                      else if (checked && oIdx !== item.ans) highlight = 'bg-rose-100 border-rose-500 text-rose-950';
+                    } else if (checked) {
+                      highlight = 'bg-pastelPurple-100 border-pastelPurple-500 font-bold';
+                    }
+                    return `
+                      <label onclick="selectEvalPG(${idx}, ${oIdx})" class="cursor-pointer p-3 rounded-xl border-2 text-xs sm:text-sm flex items-start gap-2 transition ${highlight}">
+                        <input type="radio" name="pg_${idx}" ${checked ? 'checked' : ''} class="mt-0.5 accent-pastelPurple-600" />
+                        <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+                ${appState.evalSubmitted ? `
+                  <div class="p-3 rounded-xl bg-skyPastel-50 text-xs text-slate-800 border border-skyPastel-200">
+                    <strong>Pembahasan:</strong> ${item.pembahasan}
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- BAGIAN B: 5 BENAR ATAU SALAH -->
+          <div class="space-y-4">
+            <h3 class="font-heading font-extrabold text-lg text-skyPastel-800 bg-skyPastel-50 px-4 py-2.5 rounded-2xl">
+              Bagian B. Benar atau Salah (5 Soal)
+            </h3>
+            ${EVAL_BS.map((item, idx) => {
+              const userVal = appState.evalAnswersBS[idx];
+              return `
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+                <p class="font-bold text-sm sm:text-base text-slate-800">${item.q}</p>
+                <div class="flex gap-3">
+                  <button onclick="selectEvalBS(${idx}, true)"
+                    class="px-5 py-2 rounded-xl border-2 font-bold text-xs sm:text-sm transition
+                    ${userVal === true ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-white border-slate-300 hover:bg-emerald-50'}">
+                    ✅ Benar
+                  </button>
+                  <button onclick="selectEvalBS(${idx}, false)"
+                    class="px-5 py-2 rounded-xl border-2 font-bold text-xs sm:text-sm transition
+                    ${userVal === false ? 'bg-rose-600 text-white border-rose-700' : 'bg-white border-slate-300 hover:bg-rose-50'}">
+                    ❌ Salah
+                  </button>
+                </div>
+                ${appState.evalSubmitted ? `
+                  <div class="p-3 rounded-xl bg-amber-50 text-xs text-slate-800 border border-amber-200">
+                    <strong>Kunci & Pembahasan:</strong> ${item.pembahasan}
+                  </div>
+                ` : ''}
+              </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- BAGIAN C: 5 SOAL URAIAN -->
+          <div class="space-y-4">
+            <h3 class="font-heading font-extrabold text-lg text-amber-900 bg-sunYellow-100 px-4 py-2.5 rounded-2xl">
+              Bagian C. Uraian (5 Soal)
+            </h3>
+            ${EVAL_URAIAN.map((item, idx) => `
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
+                <p class="font-bold text-sm sm:text-base text-slate-800">${item.q}</p>
+                <textarea oninput="appState.evalAnswersUraian[${idx}]=this.value" rows="2" placeholder="Tuliskan jawaban uraianmu di sini..." class="w-full p-3 rounded-xl border-2 border-slate-200 text-sm">${appState.evalAnswersUraian[idx] || ''}</textarea>
+                ${appState.evalSubmitted ? `
+                  <div class="p-3 rounded-xl bg-pastelPurple-50 text-xs text-pastelPurple-950 border border-pastelPurple-200">
+                    <strong>Pedoman Jawaban / Pembahasan:</strong> ${item.rubrik}
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- TOMBOL SELESAI & REKAP HASIL -->
+          <div class="pt-4 border-t-2 border-pastelPurple-100 flex flex-wrap gap-3">
+            <button onclick="submitEvaluasi()" class="btn-3d px-8 py-4 rounded-2xl bg-gradient-to-r from-pastelPurple-600 to-skyPastel-600 border-pastelPurple-800 text-white font-heading font-black text-base shadow-lg">
+              🏆 Selesai & Lihat Hasil Evaluasi
+            </button>
+            ${appState.evalSubmitted ? `
+              <button onclick="resetEvaluasi()" class="px-6 py-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">
+                🔄 Ulangi Evaluasi
+              </button>
+            ` : ''}
+          </div>
+
+          <div id="eval-result-summary"></div>
+        </div>
+      </section>`;
+    }
+
+    function selectEvalPG(qIdx, optIdx) {
+      if (appState.evalSubmitted) return;
+      playSfx('click');
+      appState.evalAnswersPG[qIdx] = optIdx;
+      renderCurrentPage();
+    }
+
+    function selectEvalBS(qIdx, val) {
+      if (appState.evalSubmitted) return;
+      playSfx('click');
+      appState.evalAnswersBS[qIdx] = val;
+      renderCurrentPage();
+    }
+
+    function submitEvaluasi() {
+      const nama = document.getElementById('eval-nama').value.trim() || 'Peserta Didik Kelas VII';
+      const kelas = document.getElementById('eval-kelas').value.trim() || 'VII SMPN 2 Kalianda';
+
+      let benarPG = 0;
+      EVAL_PG.forEach((item, i) => {
+        if (appState.evalAnswersPG[i] === item.ans) benarPG++;
+      });
+
+      let benarBS = 0;
+      EVAL_BS.forEach((item, i) => {
+        if (appState.evalAnswersBS[i] === item.ans) benarBS++;
+      });
+
+      const totalBenarObjektif = benarPG + benarBS; // Maksimal 15
+      const nilaiObjektif = Math.round((totalBenarObjektif / 15) * 100);
+
+      appState.evalSubmitted = true;
+      renderCurrentPage();
+
+      // Re-populate input identitas setelah render ulang
+      document.getElementById('eval-nama').value = nama;
+      document.getElementById('eval-kelas').value = kelas;
+
+      let predikat = '';
+      let umpanBalik = '';
+      let badgeColor = '';
+
+      if (nilaiObjektif >= 85) {
+        predikat = 'Sangat Baik (Mahir)';
+        badgeColor = 'bg-emerald-600 text-white';
+        umpanBalik = 'Luar biasa! Pemahamanmu tentang Teks Deskripsi sudah sangat matang. Pertahankan semangat belajarmu di SMP Negeri 2 Kalianda!';
+      } else if (nilaiObjektif >= 75) {
+        predikat = 'Baik (Tuntas KKTP)';
+        badgeColor = 'bg-skyPastel-600 text-white';
+        umpanBalik = 'Bagus sekali! Kamu telah melampaui kriteria ketuntasan. Cermati kembali pembahasan pada nomor yang masih keliru agar semakin sempurna.';
+      } else {
+        predikat = 'Perlu Penguatan';
+        badgeColor = 'bg-amber-500 text-slate-950';
+        umpanBalik = 'Tetap semangat! Yuk baca kembali menu Materi Pembelajaran dan coba Simulasi Interaktif sebelum mengulang evaluasi.';
+      }
+
+      playSfx('win');
+      const summary = document.getElementById('eval-result-summary');
+      summary.innerHTML = `
+        <div class="p-6 rounded-3xl bg-gradient-to-br from-pastelPurple-100 via-white to-skyPastel-100 border-2 border-pastelPurple-400 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pastelPurple-200 pb-3">
+            <h3 class="text-xl font-heading font-black text-pastelPurple-900">📋 Rekap Hasil Evaluasi Belajar</h3>
+            <span class="px-4 py-1.5 rounded-full font-extrabold text-xs ${badgeColor}">${predikat}</span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 text-center">
+            <div class="bg-white p-4 rounded-2xl border border-pastelPurple-200">
+              <div class="text-xs text-slate-500 font-bold">Nilai Objektif (PG + B/S)</div>
+              <div class="text-3xl font-black text-pastelPurple-700 mt-1">${nilaiObjektif}</div>
+              <div class="text-xs text-slate-600 mt-0.5">Benar ${totalBenarObjektif} dari 15 soal</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-skyPastel-200">
+              <div class="text-xs text-slate-500 font-bold">Rincian Jawaban</div>
+              <div class="text-sm font-extrabold text-slate-800 mt-2">PG: ${benarPG}/10 Benar</div>
+              <div class="text-sm font-extrabold text-slate-800">Benar/Salah: ${benarBS}/5 Benar</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-amber-200">
+              <div class="text-xs text-slate-500 font-bold">Identitas Peserta</div>
+              <div class="text-sm font-extrabold text-slate-800 mt-2">${escapeHtml(nama)}</div>
+              <div class="text-xs text-slate-600">${escapeHtml(kelas)}</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/90 border border-pastelPurple-200 text-sm text-slate-800">
+            <strong>💬 Umpan Balik Guru (Ibu Nurondiyah):</strong> ${umpanBalik}
+            <br/><span class="text-xs text-slate-500 mt-1 inline-block">*Silakan gulir ke atas untuk membaca pembahasan lengkap seluruh soal nomor 1 s.d. 20.</span>
+          </div>
+        </div>
+      `;
+      summary.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Evaluasi selesai! Nilai objektifmu: ${nilaiObjektif}`, 'success');
+    }
+
+    function resetEvaluasi() {
+      playSfx('click');
+      appState.evalSubmitted = false;
+      appState.evalAnswersPG = {};
+      appState.evalAnswersBS = {};
+      appState.evalAnswersUraian = {};
+      renderCurrentPage();
+    }
+
+    // =========================================================================
+    // MENU 10: PROFIL PENGEMBANG & PANDUAN MENJALANKAN APLIKASI
+    // =========================================================================
+    function renderProfil() {
+      return `
+      <section class="page-transition space-y-6">
+        <div class="card-3d rounded-3xl p-6 sm:p-8">
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <!-- Kartu Avatar Pengembang -->
+            <div class="md:col-span-4 text-center">
+              <div class="w-44 h-44 mx-auto rounded-3xl bg-gradient-to-br from-pastelPurple-500 via-skyPastel-400 to-sunYellow-300 p-1.5 shadow-xl">
+                <div class="w-full h-full bg-white rounded-[20px] flex flex-col items-center justify-center p-3">
+                  <!-- Ilustrasi SVG Guru Muslimah Ramah -->
+                  <svg viewBox="0 0 140 140" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="70" cy="70" r="65" fill="#F3E8FF"/>
+                    <path d="M35 130 C35 102, 105 102, 105 130 Z" fill="#7C3AED"/>
+                    <path d="M38 66 C38 26, 102 26, 102 66 C105 94, 95 118, 70 120 C45 118, 35 94, 38 66 Z" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/>
+                    <ellipse cx="70" cy="66" rx="26" ry="29" fill="#FDE68A"/>
+                    <ellipse cx="70" cy="66" rx="25" ry="28" fill="#FAD2B3"/>
+                    <circle cx="60" cy="64" r="3.5" fill="#1E293B"/>
+                    <circle cx="80" cy="64" r="3.5" fill="#1E293B"/>
+                    <path d="M62 76 Q70 83 78 76" stroke="#E11D48" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  </svg>
+                  <span class="text-xs font-extrabold text-pastelPurple-700 mt-1">Guru Bahasa Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Biodata & Deskripsi Pengembang -->
+            <div class="md:col-span-8 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-pastelPurple-100 text-pastelPurple-700 font-extrabold text-xs">Profil Pengembang Media</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800">Ibu Nurondiyah</h2>
+              <p class="font-bold text-skyPastel-700 text-sm sm:text-base">Guru Mata Pelajaran Bahasa Indonesia • SMP Negeri 2 Kalianda, Lampung Selatan</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Media Pembelajaran Interaktif (MPI) ini dirancang sebagai inovasi pembelajaran digital ramah anak untuk peserta didik Kelas VII Fase D SMP Negeri 2 Kalianda. Melalui perpaduan materi terstruktur, narasi suara Bahasa Indonesia, simulasi bertahap, permainan edukatif, serta LKPD digital, diharapkan siswa dapat mencintai bahasa dan sastra Indonesia sekaligus bangga terhadap keindahan alam daerah Kalianda dan Nusantara.
+              </p>
+            </div>
+          </div>
+
+          <!-- Daftar Sumber Referensi & Petunjuk Menjalankan Offline -->
+          <div class="grid md:grid-cols-2 gap-5 mt-8 pt-6 border-t-2 border-pastelPurple-100">
+            <div class="p-5 rounded-2xl bg-pastelPurple-50 border border-pastelPurple-200 space-y-2">
+              <h3 class="font-heading font-extrabold text-pastelPurple-800 text-base">📚 Daftar Sumber Referensi</h3>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Subarna, Rakhma, dkk. (2021). <em>Bahasa Indonesia untuk SMP Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan, Kemendikbudristek.</li>
+                <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Capaian Pembelajaran Bahasa Indonesia Fase D Kurikulum Merdeka</em>.</li>
+                <li>Badan Pengembangan dan Pembinaan Bahasa. (2022). <em>Ejaan Bahasa Indonesia yang Disempurnakan (EYD Edisi V)</em>.</li>
+                <li>Dokumentasi Budaya & Pariwisata Kabupaten Lampung Selatan (Menara Siger & Pantai Minangrua Kalianda).</li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-skyPastel-50 border border-skyPastel-200 space-y-2">
+              <h3 class="font-heading font-extrabold text-skyPastel-800 text-base">💻 Cara Menyimpan & Menjalankan MPI</h3>
+              <ol class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-decimal list-inside leading-relaxed">
+                <li>Simpan kode aplikasi ini dalam satu berkas bernama <strong>mpi_teks_deskripsi_smpn2_kalianda.html</strong>.</li>
+                <li>Klik dua kali berkas tersebut untuk membukanya langsung menggunakan peramban (Google Chrome, Microsoft Edge, atau Mozilla Firefox) di laptop, tablet, maupun HP Android.</li>
+                <li>Aplikasi siap digunakan secara interaktif di kelas maupun belajar mandiri dari rumah.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    // Helper keamanan HTML untuk input teks siswa
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNavMenu();
+      renderCurrentPage();
+      updateStarCounter();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
